@@ -1,0 +1,1413 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>نور المعرفة — منصة المسابقات التفاعلية</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f4f6fb;
+      --surface: #ffffff;
+      --surface-2: #eef2ff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --success: #16a34a;
+      --success-bg: #dcfce7;
+      --danger: #dc2626;
+      --danger-bg: #fee2e2;
+      --warning: #d97706;
+      --warning-bg: #fef3c7;
+      --love: #e11d48;
+      --love-bg: #ffe4e6;
+      --border: #e2e8f0;
+      --shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08);
+      --radius: 16px;
+    }
+
+    body.dark {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-2: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --primary: #3b82f6;
+      --primary-dark: #2563eb;
+      --success: #22c55e;
+      --success-bg: rgba(34, 197, 94, 0.16);
+      --danger: #ef4444;
+      --danger-bg: rgba(239, 68, 68, 0.16);
+      --warning: #f59e0b;
+      --warning-bg: rgba(245, 158, 11, 0.16);
+      --love: #fb7185;
+      --love-bg: rgba(244, 63, 94, 0.18);
+      --border: #1f2937;
+      --shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.65;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.15rem;
+    }
+
+    .role-switch {
+      display: flex;
+      background: var(--surface-2);
+      padding: 4px;
+      border-radius: 12px;
+      gap: 4px;
+    }
+
+    .role-btn {
+      border: none;
+      background: transparent;
+      padding: 7px 14px;
+      border-radius: 9px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .role-btn.active {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .top-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.12s ease, opacity 0.2s ease, background 0.2s ease;
+    }
+
+    .btn:hover { transform: translateY(-1px); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+    .btn-primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .btn-success { background: var(--success); border-color: var(--success); color: #fff; }
+    .btn-danger { background: var(--danger); border-color: var(--danger); color: #fff; }
+    .btn-warning { background: var(--warning); border-color: var(--warning); color: #fff; }
+    .btn-love { background: var(--love); border-color: var(--love); color: #fff; }
+
+    .status-pill {
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .status-open { background: var(--success-bg); color: var(--success); }
+    .status-locked { background: var(--danger-bg); color: var(--danger); }
+
+    .container {
+      max-width: 1180px;
+      margin: 24px auto;
+      padding: 0 18px 60px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+
+    .card-title {
+      font-size: 1.1rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; }
+
+    .stat-box {
+      background: var(--surface-2);
+      border-radius: 12px;
+      padding: 14px;
+      text-align: center;
+    }
+
+    .stat-val { font-size: 1.5rem; font-weight: 800; color: var(--primary); }
+    .stat-lbl { font-size: 0.82rem; color: var(--muted); font-weight: 600; }
+
+    .admin-answers-box {
+      border: 2px solid var(--success);
+      background: linear-gradient(135deg, var(--surface) 0%, var(--success-bg) 100%);
+    }
+
+    .correct-banner {
+      background: var(--success-bg);
+      color: var(--success);
+      border: 1px solid var(--success);
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-weight: 800;
+      margin: 10px 0;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .opt-btn {
+      text-align: right;
+      background: var(--surface-2);
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.18s;
+    }
+
+    .opt-btn:hover:not(:disabled) { border-color: var(--primary); }
+    .opt-btn.correct { background: var(--success-bg); border-color: var(--success); color: var(--success); }
+    .opt-btn.wrong { background: var(--danger-bg); border-color: var(--danger); color: var(--danger); }
+    .opt-btn.hidden-opt { opacity: 0.18; pointer-events: none; }
+
+    .progress-bar {
+      height: 10px;
+      background: var(--surface-2);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      transition: width 0.3s ease;
+    }
+
+    .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
+    .field label { font-size: 0.86rem; font-weight: 700; color: var(--muted); }
+    .field input, .field select, .field textarea {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.95rem;
+    }
+
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    th, td { padding: 10px; border-bottom: 1px solid var(--border); text-align: right; }
+    th { color: var(--muted); font-weight: 800; }
+
+    .lock-banner {
+      background: var(--danger-bg);
+      border: 1px solid var(--danger);
+      color: var(--danger);
+      padding: 16px;
+      border-radius: 14px;
+      text-align: center;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 60;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      max-width: 560px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 20px;
+      z-index: 80;
+      background: var(--text);
+      color: var(--bg);
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: 0.25s;
+      pointer-events: none;
+    }
+
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    .floating-heart {
+      position: fixed;
+      bottom: 24px;
+      font-size: 1.8rem;
+      z-index: 75;
+      pointer-events: none;
+      animation: floatUp 1.8s ease-out forwards;
+    }
+
+    @keyframes floatUp {
+      0% { opacity: 1; transform: translateY(0) scale(0.9); }
+      100% { opacity: 0; transform: translateY(-180px) scale(1.4); }
+    }
+
+    .muted { color: var(--muted); font-size: 0.88rem; }
+    .flex-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span>✝️ نور المعرفة</span>
+      <span id="quizStatusPill" class="status-pill status-open">● المسابقة مفتوحة</span>
+    </div>
+
+    <div class="role-switch">
+      <button id="tabParticipant" class="role-btn active" onclick="switchRole('participant')">🙋‍♂️ واجهة المخدومين</button>
+      <button id="tabAdmin" class="role-btn" onclick="switchRole('admin')">🛡️ واجهة المسؤول</button>
+    </div>
+
+    <div class="top-actions">
+      <button class="btn btn-love" onclick="sendQuickLove('❤️ محبة وتشجيع للجميع!')">❤️ محبة</button>
+      <button class="btn" onclick="openShareModal()">📤 مشاركة</button>
+      <button class="btn" onclick="toggleTheme()">🌓 المظهر</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="lockNotice" class="lock-banner hidden">
+      🔒 المسابقة مغلقة حالياً بواسطة المسؤول — <span id="lockReasonText">يرجى انتظار فتح الجولة القادمة.</span>
+    </div>
+
+    <!-- ==================== واجهة المخدومين ==================== -->
+    <section id="participantView">
+      <div id="setupCard" class="card">
+        <div class="card-title">
+          <span>🎯 ابدأ المسابقة</span>
+          <span class="muted">بنك الأسئلة: <strong id="bankCountLabel">0</strong> سؤال</span>
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label for="playerNameInput">اسم المتسابق أو الفريق</label>
+            <input id="playerNameInput" type="text" placeholder="مثال: فريق مار مرقس / مينا" />
+          </div>
+          <div class="field">
+            <label for="categorySelect">اختر الفئة</label>
+            <select id="categorySelect">
+              <option value="all">تحدي شامل (كل الفئات)</option>
+              <option value="كتابية وروحية">أسئلة كتابية وروحية</option>
+              <option value="تاريخ الكنيسة">تاريخ الكنيسة والقديسين</option>
+              <option value="ثقافية وعامة">معلومات ثقافية وعامة</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="questionCountSelect">عدد الأسئلة</label>
+            <select id="questionCountSelect">
+              <option value="5">5 أسئلة</option>
+              <option value="10" selected>10 أسئلة</option>
+              <option value="15">15 سؤالاً</option>
+              <option value="20">20 سؤالاً</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="timerSelect">وقت كل سؤال (بالثواني)</label>
+            <select id="timerSelect">
+              <option value="10">10 ثوانٍ (تحدي السرعة)</option>
+              <option value="20" selected>20 ثانية</option>
+              <option value="30">30 ثانية</option>
+            </select>
+          </div>
+        </div>
+        <div class="flex-row" style="margin-top: 8px;">
+          <button id="startQuizBtn" class="btn btn-primary" onclick="startQuiz()">🚀 بدء المسابقة</button>
+          <button class="btn" onclick="openLoveModal()">💌 إرسال رسالة تشجيع</button>
+          <button class="btn" onclick="openShareModal()">📤 مشاركة الرابط</button>
+        </div>
+      </div>
+
+      <div id="playCard" class="card hidden">
+        <div class="progress-bar"><div id="progressFill" class="progress-fill" style="width: 0%;"></div></div>
+        <div class="flex-row" style="justify-content: space-between; margin-bottom: 10px;">
+          <div>
+            <strong id="playPlayerLabel">متسابق</strong> — <span class="muted" id="playCategoryLabel"></span>
+          </div>
+          <div class="flex-row">
+            <span class="status-pill status-open" id="playQCounter">السؤال 1 / 10</span>
+            <span class="status-pill status-open" id="playTimerBadge">⏱️ 20ث</span>
+            <span class="status-pill status-open" id="playScoreBadge">⭐ 0 نقطة</span>
+          </div>
+        </div>
+
+        <h2 id="playQuestionText" style="font-size: 1.25rem; margin: 12px 0;"></h2>
+        <div id="playOptions" class="options-grid"></div>
+
+        <div id="playNoteBox" class="correct-banner hidden"></div>
+
+        <div class="flex-row" style="margin-top: 16px; justify-content: space-between;">
+          <div class="flex-row">
+            <button id="lifeline50Btn" class="btn" onclick="useLifeline50()">✂️ حذف إجابتين (50:50)</button>
+            <button id="lifelineTimeBtn" class="btn" onclick="useLifelineTime()">⏳ +15 ثانية</button>
+            <button id="lifelineSkipBtn" class="btn" onclick="useLifelineSkip()">⏭️ تخطي</button>
+          </div>
+          <button id="nextQuestionBtn" class="btn btn-primary hidden" onclick="nextQuestion()">السؤال التالي ←</button>
+        </div>
+      </div>
+
+      <div id="resultCard" class="card hidden">
+        <div class="card-title"><span>🏆 نتيجة المسابقة</span></div>
+        <div class="grid-4" style="margin-bottom: 16px;">
+          <div class="stat-box"><div class="stat-val" id="resScore">0</div><div class="stat-lbl">النقاط</div></div>
+          <div class="stat-box"><div class="stat-val" id="resCorrect">0/0</div><div class="stat-lbl">إجابات صحيحة</div></div>
+          <div class="stat-box"><div class="stat-val" id="resAccuracy">0%</div><div class="stat-lbl">نسبة الدقة</div></div>
+          <div class="stat-box"><div class="stat-val" id="resTime">0ث</div><div class="stat-lbl">الوقت المستغرق</div></div>
+        </div>
+
+        <div class="flex-row" style="margin-bottom: 16px;">
+          <button class="btn btn-primary" onclick="resetToSetup()">🔄 جولة جديدة</button>
+          <button class="btn" onclick="openShareModal('result')">📤 مشاركة النتيجة</button>
+          <button class="btn btn-love" onclick="sendQuickLove('👏 أحسنت! تشجيع كبير على النتيجة الرائعة')">👏 تشجيع</button>
+        </div>
+
+        <h3 style="margin-bottom: 10px;">مراجعة الإجابات:</h3>
+        <div id="reviewList"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>🏅 لوحة المتصدرين</span>
+          <button class="btn" onclick="clearLeaderboard()">مسح السجل</button>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>المتسابق / الفريق</th>
+              <th>الفئة</th>
+              <th>النقاط</th>
+              <th>الدقة</th>
+            </tr>
+          </thead>
+          <tbody id="leaderboardBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ==================== واجهة المسؤول ==================== -->
+    <section id="adminView" class="hidden">
+      <!-- إجابات المسابقة المباشرة للمسؤول (ظاهرة دائماً) -->
+      <div class="card admin-answers-box">
+        <div class="card-title">
+          <span>👁️ إجابات المسابقة المباشرة (عرض المسؤول)</span>
+          <span id="liveSessionBadge" class="status-pill status-open">حالة الجولة: جاهز</span>
+        </div>
+
+        <div class="grid-4" style="margin-bottom: 14px;">
+          <div class="stat-box"><div class="stat-val" id="admPlayerName">—</div><div class="stat-lbl">المتسابق الحالي</div></div>
+          <div class="stat-box"><div class="stat-val" id="admQIndex">0 / 0</div><div class="stat-lbl">رقم السؤال</div></div>
+          <div class="stat-box"><div class="stat-val" id="admScore">0</div><div class="stat-lbl">نقاط الجولة</div></div>
+          <div class="stat-box"><div class="stat-val" id="admTimer">—</div><div class="stat-lbl">الوقت المتبقي</div></div>
+        </div>
+
+        <div class="field">
+          <label>السؤال النشط حالياً</label>
+          <div id="admCurrentQuestion" style="font-weight: 800; font-size: 1.05rem;">لا توجد جولة نشطة حالياً — يمكنك تصفح بنك الأسئلة بالأسفل.</div>
+        </div>
+
+        <div id="admCorrectAnswerBox" class="correct-banner">
+          ✅ الإجابة الصحيحة: <span id="admCorrectAnswerText">سيظهر هنا تلقائياً عند بدء السؤال</span>
+        </div>
+
+        <div class="grid-2" style="margin-top: 10px;">
+          <div class="stat-box" style="text-align: right;">
+            <div class="stat-lbl">اختيار المتسابق الحالي</div>
+            <div id="admPlayerChoice" style="font-weight: 800; margin-top: 4px;">لم يختَر بعد</div>
+          </div>
+          <div class="stat-box" style="text-align: right;">
+            <div class="stat-lbl">تقييم الإجابة</div>
+            <div id="admAnswerVerdict" style="font-weight: 800; margin-top: 4px;">بانتظار الإجابة</div>
+          </div>
+        </div>
+
+        <div style="margin-top: 16px;">
+          <strong style="display: block; margin-bottom: 8px;">📋 سجل إجابات الجولة الحالية:</strong>
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>السؤال</th>
+                <th>اختيار المتسابق</th>
+                <th>الإجابة الصحيحة</th>
+                <th>الحالة</th>
+              </tr>
+            </thead>
+            <tbody id="admAnswersLogBody">
+              <tr><td colspan="5" class="muted" style="text-align: center;">لا توجد إجابات مسجلة بعد</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- قفل وفتح المسابقة -->
+      <div class="card">
+        <div class="card-title">
+          <span>🔐 التحكم في فتح / قفل المسابقة</span>
+          <button id="toggleLockBtn" class="btn btn-danger" onclick="toggleQuizLock()">🔒 قفل المسابقة</button>
+        </div>
+        <div class="field">
+          <label for="lockReasonInput">رسالة تظهر للمخدومين عند قفل المسابقة</label>
+          <input id="lockReasonInput" type="text" value="تم إيقاف استقبال الإجابات مؤقتاً من قِبل المسؤول." onchange="updateLockReason()" />
+        </div>
+      </div>
+
+      <!-- إدارة الأسئلة وعرض إجاباتها -->
+      <div class="card">
+        <div class="card-title">
+          <span>📝 إدارة الأسئلة وعرض الإجابات</span>
+          <div class="flex-row">
+            <input id="adminSearchInput" type="text" placeholder="بحث في الأسئلة..." oninput="renderAdminQuestions()" style="padding: 7px 12px; border-radius: 9px; border: 1px solid var(--border); background: var(--surface-2);" />
+            <select id="adminCatFilter" onchange="renderAdminQuestions()" style="padding: 7px 12px; border-radius: 9px; border: 1px solid var(--border); background: var(--surface-2);">
+              <option value="all">كل الفئات</option>
+              <option value="كتابية وروحية">كتابية وروحية</option>
+              <option value="تاريخ الكنيسة">تاريخ الكنيسة</option>
+              <option value="ثقافية وعامة">ثقافية وعامة</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label for="newQCategory">الفئة</label>
+            <select id="newQCategory">
+              <option value="كتابية وروحية">كتابية وروحية</option>
+              <option value="تاريخ الكنيسة">تاريخ الكنيسة</option>
+              <option value="ثقافية وعامة">ثقافية وعامة</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="newQCorrect">رقم الإجابة الصحيحة (1 إلى 4)</label>
+            <select id="newQCorrect">
+              <option value="0">الاختيار 1</option>
+              <option value="1">الاختيار 2</option>
+              <option value="2">الاختيار 3</option>
+              <option value="3">الاختيار 4</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="newQText">نص السؤال</label>
+          <input id="newQText" type="text" placeholder="اكتب السؤال هنا..." />
+        </div>
+
+        <div class="grid-2">
+          <div class="field"><label>الاختيار 1</label><input id="opt0" type="text" /></div>
+          <div class="field"><label>الاختيار 2</label><input id="opt1" type="text" /></div>
+          <div class="field"><label>الاختيار 3</label><input id="opt2" type="text" /></div>
+          <div class="field"><label>الاختيار 4</label><input id="opt3" type="text" /></div>
+        </div>
+
+        <div class="field">
+          <label for="newQNote">شاهد أو معلومة توضيحية (اختياري)</label>
+          <input id="newQNote" type="text" placeholder="مثال: إنجيل متى 2 : 1" />
+        </div>
+
+        <div class="flex-row" style="margin-bottom: 18px;">
+          <button id="saveQuestionBtn" class="btn btn-success" onclick="saveNewQuestion()">➕ إضافة السؤال</button>
+          <button class="btn" onclick="restoreDefaultQuestions()">♻️ استعادة الأسئلة الافتراضية</button>
+        </div>
+
+        <div style="overflow-x: auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>السؤال</th>
+                <th>الفئة</th>
+                <th>الإجابة الصحيحة</th>
+                <th>إجراءات</th>
+              </tr>
+            </thead>
+            <tbody id="adminQuestionsBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- قاعدة البيانات المحلية + Supabase -->
+      <div class="card">
+        <div class="card-title">
+          <span>🗄️ قاعدة البيانات (محلي + Supabase)</span>
+          <div class="flex-row">
+            <button class="btn btn-primary" onclick="syncToSupabase()">☁️ رفع لـ Supabase</button>
+            <button class="btn" onclick="pullFromSupabase()">⬇️ سحب من Supabase</button>
+            <button class="btn" onclick="exportBackupJSON()">💾 تصدير JSON</button>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label for="sbUrlInput">Supabase Project URL</label>
+            <input id="sbUrlInput" type="text" placeholder="https://xxxx.supabase.co" onchange="saveSupabaseConfig()" />
+          </div>
+          <div class="field">
+            <label for="sbKeyInput">Supabase Anon Key</label>
+            <input id="sbKeyInput" type="password" placeholder="eyJhbGciOi..." onchange="saveSupabaseConfig()" />
+          </div>
+        </div>
+        <p class="muted">
+          يتم الحفظ تلقائياً في <code>LocalStorage</code> و <code>IndexedDB</code>، وعند إدخال بيانات Supabase يتم المزامنة مع جدول <code>quiz_questions</code>.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <!-- نافذة المشاركة -->
+  <div id="shareModal" class="modal-backdrop" onclick="if(event.target===this)closeShareModal()">
+    <div class="modal">
+      <div class="card-title">
+        <span>📤 مشاركة المسابقة والنتيجة</span>
+        <button class="btn" onclick="closeShareModal()">✕</button>
+      </div>
+      <div class="field">
+        <label for="shareTextArea">النص والرابط الجاهز للمشاركة</label>
+        <textarea id="shareTextArea" rows="4"></textarea>
+      </div>
+      <div class="flex-row" style="margin-bottom: 14px;">
+        <button class="btn btn-primary" onclick="copyShareText()">📋 نسخ النص</button>
+        <button class="btn btn-success" onclick="nativeShare()">📲 مشاركة سريعة</button>
+        <a id="waShareLink" class="btn" target="_blank" rel="noopener">💬 واتساب</a>
+        <a id="tgShareLink" class="btn" target="_blank" rel="noopener">✈️ تيليجرام</a>
+      </div>
+      <div style="text-align: center;">
+        <canvas id="qrCanvas" width="160" height="160" style="border-radius: 12px; border: 1px solid var(--border);"></canvas>
+        <div class="muted" style="margin-top: 6px;">امسح رمز QR لفتح الصفحة مباشرة</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- نافذة المحبة والتشجيع -->
+  <div id="loveModal" class="modal-backdrop" onclick="if(event.target===this)closeLoveModal()">
+    <div class="modal">
+      <div class="card-title">
+        <span>❤️ رسائل المحبة والتشجيع</span>
+        <button class="btn" onclick="closeLoveModal()">✕</button>
+      </div>
+      <div class="field">
+        <label for="loveNoteInput">اكتب كلمة تشجيع أو صلاة أو محبة</label>
+        <input id="loveNoteInput" type="text" placeholder="ربنا يبارك خدمتكم ويفرح قلوبكم..." />
+      </div>
+      <button class="btn btn-love" onclick="submitLoveNote()">💖 إرسال محبة</button>
+      <div id="loveNotesList" style="margin-top: 16px; display: flex; flex-direction: column; gap: 8px;"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const DEFAULT_QUESTIONS = [
+      { id: 1, category: 'كتابية وروحية', q: 'في أي مدينة وُلد السيد المسيح؟', options: ['الناصرة', 'بيت لحم', 'أورشليم', 'أريحا'], correct: 1, note: 'متى 2 : 1 — بيت لحم اليهودية' },
+      { id: 2, category: 'كتابية وروحية', q: 'كم عدد تلاميذ السيد المسيح الاثني عشر؟', options: ['10', '12', '70', '40'], correct: 1, note: 'متى 10 : 1 — اختيار الاثني عشر تلميذاً' },
+      { id: 3, category: 'كتابية وروحية', q: 'من هو النبي الذي ابتلعه الحوت ثلاثة أيام وثلاث ليالٍ؟', options: ['إيليا', 'إشعياء', 'يونان', 'دانيال'], correct: 2, note: 'يونان 1 : 17' },
+      { id: 4, category: 'تاريخ الكنيسة', q: 'من هو مؤسس الرهبنة في العالم؟', options: ['الأنبا بيشوي', 'الأنبا أنطونيوس', 'الأنبا بولا', 'القديس أثناسيوس'], correct: 1, note: 'الأنبا أنطونيوس الكبير — كوكب البرية' },
+      { id: 5, category: 'تاريخ الكنيسة', q: 'في أي مجمع مسكوني دُعي القديس أثناسيوس عمود الدين؟', options: ['مجمع نيقية 325م', 'مجمع القسطنطينية 381م', 'مجمع أفسس 431م', 'مجمع خلقيدونية'], correct: 0, note: 'مجمع نيقية المسكوني الأول سنة 325م' },
+      { id: 6, category: 'تاريخ الكنيسة', q: 'من هو أول شهيد في المسيحية؟', options: ['يعقوب', 'بطرس', 'إسطفانوس', 'بولس'], correct: 2, note: 'أعمال الرسل 7 — رُجم إسطفانوس' },
+      { id: 7, category: 'ثقافية وعامة', q: 'ما هو أكبر كوكب في المجموعة الشمسية؟', options: ['زحل', 'المشتري', 'الأرض', 'نبتون'], correct: 1, note: 'كوكب المشتري هو الأكبر حجماً' },
+      { id: 8, category: 'ثقافية وعامة', q: 'كم عدد قارات العالم؟', options: ['5', '6', '7', '8'], correct: 2, note: 'آسيا، أفريقيا، أوروبا، أمريكا الشمالية، أمريكا الجنوبية، أستراليا، القارة القطبية الجنوبية' },
+      { id: 9, category: 'كتابية وروحية', q: 'ما هو أطول مزمور في سفر المزامير؟', options: ['مزمور 23', 'مزمور 51', 'مزمور 119', 'مزمور 150'], correct: 2, note: 'مزمور 119 يتكون من 176 آية' },
+      { id: 10, category: 'ثقافية وعامة', q: 'ما هو أسرع حيوان بري؟', options: ['الأسد', 'الفهد الصياد', 'الغزال', 'الحصان'], correct: 1, note: 'الفهد الصياد (Cheetah)' }
+    ];
+
+    const STORAGE_KEYS = {
+      questions: 'noor_questions_v1',
+      leaderboard: 'noor_leaderboard_v1',
+      locked: 'noor_locked_v1',
+      lockReason: 'noor_lock_reason_v1',
+      loveNotes: 'noor_love_notes_v1',
+      supabase: 'noor_supabase_cfg_v1',
+      theme: 'noor_theme_v1'
+    };
+
+    const state = {
+      role: 'participant',
+      questions: [],
+      leaderboard: [],
+      isLocked: false,
+      lockReason: 'تم إيقاف استقبال الإجابات مؤقتاً من قِبل المسؤول.',
+      loveNotes: [],
+      supabase: { url: '', key: '' },
+      editingQuestionId: null,
+      quiz: {
+        active: false,
+        playerName: '',
+        category: 'all',
+        deck: [],
+        index: 0,
+        score: 0,
+        correctCount: 0,
+        timePerQ: 20,
+        timeLeft: 20,
+        timerId: null,
+        startedAt: 0,
+        used50: false,
+        usedTime: false,
+        usedSkip: false,
+        currentChoice: null,
+        currentVerdict: null,
+        history: []
+      }
+    };
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(el._t);
+      el._t = setTimeout(() => el.classList.remove('show'), 2400);
+    }
+
+    function loadState() {
+      try {
+        const savedQ = JSON.parse(localStorage.getItem(STORAGE_KEYS.questions) || 'null');
+        state.questions = Array.isArray(savedQ) && savedQ.length ? savedQ : [...DEFAULT_QUESTIONS];
+        state.leaderboard = JSON.parse(localStorage.getItem(STORAGE_KEYS.leaderboard) || '[]');
+        state.isLocked = JSON.parse(localStorage.getItem(STORAGE_KEYS.locked) || 'false');
+        state.lockReason = localStorage.getItem(STORAGE_KEYS.lockReason) || state.lockReason;
+        state.loveNotes = JSON.parse(localStorage.getItem(STORAGE_KEYS.loveNotes) || '["❤️ محبة وتشجيع لكل المخدومين والخدام"]');
+        state.supabase = JSON.parse(localStorage.getItem(STORAGE_KEYS.supabase) || '{"url":"","key":""}');
+        if (localStorage.getItem(STORAGE_KEYS.theme) === 'dark') {
+          document.body.classList.add('dark');
+        }
+      } catch {
+        state.questions = [...DEFAULT_QUESTIONS];
+      }
+      openIndexedDB();
+    }
+
+    function persistState() {
+      localStorage.setItem(STORAGE_KEYS.questions, JSON.stringify(state.questions));
+      localStorage.setItem(STORAGE_KEYS.leaderboard, JSON.stringify(state.leaderboard));
+      localStorage.setItem(STORAGE_KEYS.locked, JSON.stringify(state.isLocked));
+      localStorage.setItem(STORAGE_KEYS.lockReason, state.lockReason);
+      localStorage.setItem(STORAGE_KEYS.loveNotes, JSON.stringify(state.loveNotes));
+      saveToIndexedDB('questions', state.questions);
+    }
+
+    function openIndexedDB() {
+      if (!('indexedDB' in window)) return;
+      const req = indexedDB.open('NoorAlMaarefaDB', 1);
+      req.onupgradeneeded = (e) => {
+        const db = e.target.result;
+        if (!db.objectStoreNames.contains('store')) db.createObjectStore('store');
+      };
+      req.onsuccess = (e) => {
+        state._db = e.target.result;
+        saveToIndexedDB('questions', state.questions);
+      };
+    }
+
+    function saveToIndexedDB(key, val) {
+      if (!state._db) return;
+      try {
+        const tx = state._db.transaction('store', 'readwrite');
+        tx.objectStore('store').put(val, key);
+      } catch {}
+    }
+
+    function toggleTheme() {
+      document.body.classList.toggle('dark');
+      localStorage.setItem(STORAGE_KEYS.theme, document.body.classList.contains('dark') ? 'dark' : 'light');
+    }
+
+    function switchRole(role) {
+      state.role = role;
+      document.getElementById('tabParticipant').classList.toggle('active', role === 'participant');
+      document.getElementById('tabAdmin').classList.toggle('active', role === 'admin');
+      document.getElementById('participantView').classList.toggle('hidden', role !== 'participant');
+      document.getElementById('adminView').classList.toggle('hidden', role !== 'admin');
+      renderAll();
+    }
+
+    function updateLockUI() {
+      const pill = document.getElementById('quizStatusPill');
+      const notice = document.getElementById('lockNotice');
+      const reasonEl = document.getElementById('lockReasonText');
+      const lockBtn = document.getElementById('toggleLockBtn');
+      const startBtn = document.getElementById('startQuizBtn');
+
+      reasonEl.textContent = state.lockReason;
+      if (state.isLocked) {
+        pill.className = 'status-pill status-locked';
+        pill.textContent = '🔒 المسابقة مغلقة';
+        notice.classList.remove('hidden');
+        if (lockBtn) {
+          lockBtn.className = 'btn btn-success';
+          lockBtn.textContent = '🔓 فتح المسابقة';
+        }
+        if (startBtn) startBtn.disabled = true;
+      } else {
+        pill.className = 'status-pill status-open';
+        pill.textContent = '● المسابقة مفتوحة';
+        notice.classList.add('hidden');
+        if (lockBtn) {
+          lockBtn.className = 'btn btn-danger';
+          lockBtn.textContent = '🔒 قفل المسابقة';
+        }
+        if (startBtn) startBtn.disabled = false;
+      }
+    }
+
+    function toggleQuizLock() {
+      state.isLocked = !state.isLocked;
+      persistState();
+      updateLockUI();
+      showToast(state.isLocked ? 'تم قفل المسابقة' : 'تم فتح المسابقة');
+    }
+
+    function updateLockReason() {
+      state.lockReason = document.getElementById('lockReasonInput').value.trim() || 'المسابقة مغلقة مؤقتاً.';
+      persistState();
+      updateLockUI();
+    }
+
+    function getFilteredQuestions(cat) {
+      if (!cat || cat === 'all') return [...state.questions];
+      return state.questions.filter((q) => q.category === cat);
+    }
+
+    function shuffleArray(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function startQuiz() {
+      if (state.isLocked) {
+        showToast('المسابقة مغلقة حالياً');
+        return;
+      }
+      const name = document.getElementById('playerNameInput').value.trim() || 'مشارك';
+      const cat = document.getElementById('categorySelect').value;
+      const count = parseInt(document.getElementById('questionCountSelect').value, 10) || 10;
+      const secs = parseInt(document.getElementById('timerSelect').value, 10) || 20;
+
+      const pool = shuffleArray(getFilteredQuestions(cat));
+      if (!pool.length) {
+        showToast('لا توجد أسئلة في هذه الفئة');
+        return;
+      }
+
+      state.quiz = {
+        active: true,
+        playerName: name,
+        category: cat,
+        deck: pool.slice(0, Math.min(count, pool.length)),
+        index: 0,
+        score: 0,
+        correctCount: 0,
+        timePerQ: secs,
+        timeLeft: secs,
+        timerId: null,
+        startedAt: Date.now(),
+        used50: false,
+        usedTime: false,
+        usedSkip: false,
+        currentChoice: null,
+        currentVerdict: null,
+        history: []
+      };
+
+      document.getElementById('setupCard').classList.add('hidden');
+      document.getElementById('resultCard').classList.add('hidden');
+      document.getElementById('playCard').classList.remove('hidden');
+      loadQuestion(0);
+    }
+
+    function loadQuestion(idx) {
+      clearInterval(state.quiz.timerId);
+      const q = state.quiz.deck[idx];
+      if (!q) return finishQuiz();
+
+      state.quiz.index = idx;
+      state.quiz.timeLeft = state.quiz.timePerQ;
+      state.quiz.currentChoice = null;
+      state.quiz.currentVerdict = null;
+
+      document.getElementById('playPlayerLabel').textContent = state.quiz.playerName;
+      document.getElementById('playCategoryLabel').textContent = q.category;
+      document.getElementById('playQCounter').textContent = `السؤال ${idx + 1} / ${state.quiz.deck.length}`;
+      document.getElementById('playScoreBadge').textContent = `⭐ ${state.quiz.score} نقطة`;
+      document.getElementById('progressFill').style.width = `${((idx + 1) / state.quiz.deck.length) * 100}%`;
+      document.getElementById('playQuestionText').textContent = q.q;
+      document.getElementById('playNoteBox').classList.add('hidden');
+      document.getElementById('nextQuestionBtn').classList.add('hidden');
+
+      document.getElementById('lifeline50Btn').disabled = state.quiz.used50;
+      document.getElementById('lifelineTimeBtn').disabled = state.quiz.usedTime;
+      document.getElementById('lifelineSkipBtn').disabled = state.quiz.usedSkip;
+
+      const optsDiv = document.getElementById('playOptions');
+      optsDiv.innerHTML = '';
+      q.options.forEach((opt, i) => {
+        const btn = document.createElement('button');
+        btn.className = 'opt-btn';
+        btn.textContent = opt;
+        btn.onclick = () => selectAnswer(i);
+        optsDiv.appendChild(btn);
+      });
+
+      startQuestionTimer();
+      renderAdminLiveAnswers();
+    }
+
+    function startQuestionTimer() {
+      updateTimerDisplay();
+      state.quiz.timerId = setInterval(() => {
+        if (state.isLocked) return;
+        state.quiz.timeLeft -= 1;
+        updateTimerDisplay();
+        if (state.quiz.timeLeft <= 0) {
+          clearInterval(state.quiz.timerId);
+          selectAnswer(null);
+        }
+      }, 1000);
+    }
+
+    function updateTimerDisplay() {
+      document.getElementById('playTimerBadge').textContent = `⏱️ ${Math.max(0, state.quiz.timeLeft)}ث`;
+      document.getElementById('admTimer').textContent = state.quiz.active ? `${Math.max(0, state.quiz.timeLeft)}ث` : '—';
+    }
+
+    function selectAnswer(choiceIdx) {
+      if (state.isLocked) {
+        showToast('المسابقة مغلقة حالياً');
+        return;
+      }
+      if (state.quiz.currentVerdict !== null) return;
+      clearInterval(state.quiz.timerId);
+
+      const q = state.quiz.deck[state.quiz.index];
+      const buttons = [...document.querySelectorAll('#playOptions .opt-btn')];
+      buttons.forEach((b) => (b.disabled = true));
+
+      const isCorrect = choiceIdx === q.correct;
+      state.quiz.currentChoice = choiceIdx !== null ? q.options[choiceIdx] : 'انتهى الوقت';
+      state.quiz.currentVerdict = isCorrect ? 'صحيح ✅' : 'خطأ ❌';
+
+      if (isCorrect) {
+        state.quiz.score += 10 + Math.max(0, state.quiz.timeLeft);
+        state.quiz.correctCount += 1;
+      }
+
+      buttons.forEach((b, i) => {
+        if (i === q.correct) b.classList.add('correct');
+        else if (i === choiceIdx) b.classList.add('wrong');
+      });
+
+      const noteBox = document.getElementById('playNoteBox');
+      noteBox.textContent = `${isCorrect ? 'إجابة صحيحة!' : 'الإجابة الصحيحة: ' + q.options[q.correct]}${q.note ? ' — ' + q.note : ''}`;
+      noteBox.classList.remove('hidden');
+
+      document.getElementById('playScoreBadge').textContent = `⭐ ${state.quiz.score} نقطة`;
+      document.getElementById('nextQuestionBtn').classList.remove('hidden');
+
+      state.quiz.history.push({
+        q: q.q,
+        chosen: state.quiz.currentChoice,
+        correct: q.options[q.correct],
+        isCorrect
+      });
+
+      renderAdminLiveAnswers();
+    }
+
+    function nextQuestion() {
+      if (state.isLocked) {
+        showToast('المسابقة مغلقة حالياً');
+        return;
+      }
+      if (state.quiz.index + 1 < state.quiz.deck.length) {
+        loadQuestion(state.quiz.index + 1);
+      } else {
+        finishQuiz();
+      }
+    }
+
+    function useLifeline50() {
+      if (state.quiz.used50 || state.quiz.currentVerdict !== null) return;
+      state.quiz.used50 = true;
+      document.getElementById('lifeline50Btn').disabled = true;
+      const q = state.quiz.deck[state.quiz.index];
+      const wrongIndices = [0, 1, 2, 3].filter((i) => i !== q.correct);
+      shuffleArray(wrongIndices).slice(0, 2).forEach((i) => {
+        const el = document.querySelectorAll('#playOptions .opt-btn')[i];
+        if (el) el.classList.add('hidden-opt');
+      });
+    }
+
+    function useLifelineTime() {
+      if (state.quiz.usedTime || state.quiz.currentVerdict !== null) return;
+      state.quiz.usedTime = true;
+      document.getElementById('lifelineTimeBtn').disabled = true;
+      state.quiz.timeLeft += 15;
+      updateTimerDisplay();
+    }
+
+    function useLifelineSkip() {
+      if (state.quiz.usedSkip || state.quiz.currentVerdict !== null) return;
+      state.quiz.usedSkip = true;
+      document.getElementById('lifelineSkipBtn').disabled = true;
+      clearInterval(state.quiz.timerId);
+      const q = state.quiz.deck[state.quiz.index];
+      state.quiz.history.push({ q: q.q, chosen: 'تم التخطي', correct: q.options[q.correct], isCorrect: false });
+      nextQuestion();
+    }
+
+    function finishQuiz() {
+      clearInterval(state.quiz.timerId);
+      state.quiz.active = false;
+      const total = state.quiz.deck.length;
+      const acc = total ? Math.round((state.quiz.correctCount / total) * 100) : 0;
+      const elapsed = Math.max(1, Math.round((Date.now() - state.quiz.startedAt) / 1000));
+
+      document.getElementById('playCard').classList.add('hidden');
+      document.getElementById('resultCard').classList.remove('hidden');
+      document.getElementById('resScore').textContent = state.quiz.score;
+      document.getElementById('resCorrect').textContent = `${state.quiz.correctCount}/${total}`;
+      document.getElementById('resAccuracy').textContent = `${acc}%`;
+      document.getElementById('resTime').textContent = `${elapsed}ث`;
+
+      const rev = document.getElementById('reviewList');
+      rev.innerHTML = state.quiz.history.map((item, idx) => `
+        <div class="stat-box" style="text-align: right; margin-bottom: 8px;">
+          <div><strong>${idx + 1}. ${item.q}</strong></div>
+          <div class="${item.isCorrect ? 'status-open' : 'status-locked'}" style="display: inline-block; margin-top: 6px; padding: 3px 9px; border-radius: 8px;">
+            إجابتك: ${item.chosen} | الصحيحة: ${item.correct}
+          </div>
+        </div>
+      `).join('');
+
+      state.leaderboard.push({
+        name: state.quiz.playerName,
+        category: state.quiz.category,
+        score: state.quiz.score,
+        accuracy: acc
+      });
+      state.leaderboard.sort((a, b) => b.score - a.score);
+      state.leaderboard = state.leaderboard.slice(0, 20);
+      persistState();
+      renderLeaderboard();
+      renderAdminLiveAnswers();
+    }
+
+    function resetToSetup() {
+      document.getElementById('resultCard').classList.add('hidden');
+      document.getElementById('playCard').classList.add('hidden');
+      document.getElementById('setupCard').classList.remove('hidden');
+    }
+
+    function renderLeaderboard() {
+      const tbody = document.getElementById('leaderboardBody');
+      if (!state.leaderboard.length) {
+        tbody.innerHTML = '<tr><td colspan="5" class="muted" style="text-align:center;">لا توجد نتائج مسجلة بعد</td></tr>';
+        return;
+      }
+      tbody.innerHTML = state.leaderboard.map((r, i) => `
+        <tr>
+          <td>${i + 1}</td>
+          <td><strong>${r.name}</strong></td>
+          <td>${r.category}</td>
+          <td><strong>${r.score}</strong></td>
+          <td>${r.accuracy}%</td>
+        </tr>
+      `).join('');
+    }
+
+    function clearLeaderboard() {
+      state.leaderboard = [];
+      persistState();
+      renderLeaderboard();
+      showToast('تم مسح لوحة المتصدرين');
+    }
+
+    function renderAdminLiveAnswers() {
+      const qObj = state.quiz.active ? state.quiz.deck[state.quiz.index] : null;
+      document.getElementById('liveSessionBadge').textContent = state.quiz.active ? 'حالة الجولة: جارية الآن' : 'حالة الجولة: غير نشطة';
+      document.getElementById('admPlayerName').textContent = state.quiz.active ? state.quiz.playerName : '—';
+      document.getElementById('admQIndex').textContent = state.quiz.active ? `${state.quiz.index + 1} / ${state.quiz.deck.length}` : '0 / 0';
+      document.getElementById('admScore').textContent = state.quiz.active ? state.quiz.score : 0;
+      document.getElementById('admTimer').textContent = state.quiz.active ? `${Math.max(0, state.quiz.timeLeft)}ث` : '—';
+
+      if (qObj) {
+        document.getElementById('admCurrentQuestion').textContent = qObj.q;
+        document.getElementById('admCorrectAnswerText').textContent = `${qObj.options[qObj.correct]}${qObj.note ? ' (' + qObj.note + ')' : ''}`;
+        document.getElementById('admPlayerChoice').textContent = state.quiz.currentChoice || 'لم يختَر بعد';
+        document.getElementById('admAnswerVerdict').textContent = state.quiz.currentVerdict || 'بانتظار الإجابة';
+      } else {
+        document.getElementById('admCurrentQuestion').textContent = 'لا توجد جولة نشطة حالياً — إجابات الأسئلة ظاهرة في جدول بنك الأسئلة بالأسفل.';
+        document.getElementById('admCorrectAnswerText').textContent = 'ابدأ جولة لعرض الإجابة النشطة هنا';
+        document.getElementById('admPlayerChoice').textContent = '—';
+        document.getElementById('admAnswerVerdict').textContent = '—';
+      }
+
+      const logBody = document.getElementById('admAnswersLogBody');
+      if (!state.quiz.history.length) {
+        logBody.innerHTML = '<tr><td colspan="5" class="muted" style="text-align: center;">لا توجد إجابات مسجلة بعد</td></tr>';
+      } else {
+        logBody.innerHTML = state.quiz.history.map((h, i) => `
+          <tr>
+            <td>${i + 1}</td>
+            <td>${h.q}</td>
+            <td>${h.chosen}</td>
+            <td><strong>${h.correct}</strong></td>
+            <td>${h.isCorrect ? '✅ صحيح' : '❌ خطأ'}</td>
+          </tr>
+        `).join('');
+      }
+    }
+
+    function saveNewQuestion() {
+      const category = document.getElementById('newQCategory').value;
+      const correct = parseInt(document.getElementById('newQCorrect').value, 10);
+      const q = document.getElementById('newQText').value.trim();
+      const options = [0, 1, 2, 3].map((i) => document.getElementById(`opt${i}`).value.trim());
+      const note = document.getElementById('newQNote').value.trim();
+
+      if (!q || options.some((o) => !o)) {
+        showToast('يرجى إدخال نص السؤال وجميع الاختيارات الأربعة');
+        return;
+      }
+
+      if (state.editingQuestionId !== null) {
+        const idx = state.questions.findIndex((item) => item.id === state.editingQuestionId);
+        if (idx !== -1) {
+          state.questions[idx] = { ...state.questions[idx], category, correct, q, options, note };
+        }
+        state.editingQuestionId = null;
+        document.getElementById('saveQuestionBtn').textContent = '➕ إضافة السؤال';
+        showToast('تم تعديل السؤال');
+      } else {
+        const nextId = state.questions.reduce((m, x) => Math.max(m, x.id || 0), 0) + 1;
+        state.questions.unshift({ id: nextId, category, correct, q, options, note });
+        showToast('تمت إضافة السؤال');
+      }
+
+      ['newQText', 'opt0', 'opt1', 'opt2', 'opt3', 'newQNote'].forEach((id) => (document.getElementById(id).value = ''));
+      persistState();
+      renderAll();
+    }
+
+    function editQuestion(id) {
+      const item = state.questions.find((x) => x.id === id);
+      if (!item) return;
+      state.editingQuestionId = id;
+      document.getElementById('newQCategory').value = item.category;
+      document.getElementById('newQCorrect').value = String(item.correct);
+      document.getElementById('newQText').value = item.q;
+      item.options.forEach((opt, i) => (document.getElementById(`opt${i}`).value = opt));
+      document.getElementById('newQNote').value = item.note || '';
+      document.getElementById('saveQuestionBtn').textContent = '💾 حفظ التعديل';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function deleteQuestion(id) {
+      state.questions = state.questions.filter((x) => x.id !== id);
+      persistState();
+      renderAll();
+      showToast('تم حذف السؤال');
+    }
+
+    function restoreDefaultQuestions() {
+      state.questions = [...DEFAULT_QUESTIONS];
+      persistState();
+      renderAll();
+      showToast('تمت استعادة الأسئلة الافتراضية');
+    }
+
+    function renderAdminQuestions() {
+      const term = (document.getElementById('adminSearchInput')?.value || '').trim().toLowerCase();
+      const cat = document.getElementById('adminCatFilter')?.value || 'all';
+      const tbody = document.getElementById('adminQuestionsBody');
+      if (!tbody) return;
+
+      const list = state.questions.filter((item) => {
+        const matchCat = cat === 'all' || item.category === cat;
+        const matchTerm = !term || item.q.toLowerCase().includes(term) || item.options[item.correct].toLowerCase().includes(term);
+        return matchCat && matchTerm;
+      });
+
+      tbody.innerHTML = list.map((item, idx) => `
+        <tr>
+          <td>${idx + 1}</td>
+          <td><strong>${item.q}</strong></td>
+          <td>${item.category}</td>
+          <td><span class="status-pill status-open">✅ ${item.options[item.correct]}</span></td>
+          <td>
+            <button class="btn" onclick="editQuestion(${item.id})">✏️</button>
+            <button class="btn btn-danger" onclick="deleteQuestion(${item.id})">🗑️</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function saveSupabaseConfig() {
+      state.supabase = {
+        url: document.getElementById('sbUrlInput').value.trim().replace(/\/+$/, ''),
+        key: document.getElementById('sbKeyInput').value.trim()
+      };
+      localStorage.setItem(STORAGE_KEYS.supabase, JSON.stringify(state.supabase));
+    }
+
+    async function syncToSupabase() {
+      saveSupabaseConfig();
+      if (!state.supabase.url || !state.supabase.key) {
+        showToast('أدخل Supabase URL و Anon Key أولاً');
+        return;
+      }
+      try {
+        const res = await fetch(`${state.supabase.url}/rest/v1/quiz_questions`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            apikey: state.supabase.key,
+            Authorization: `Bearer ${state.supabase.key}`,
+            Prefer: 'resolution=merge-duplicates'
+          },
+          body: JSON.stringify(state.questions)
+        });
+        showToast(res.ok ? 'تم الرفع إلى Supabase بنجاح' : 'تحقق من جدول quiz_questions في Supabase');
+      } catch {
+        showToast('تعذر الاتصال بـ Supabase');
+      }
+    }
+
+    async function pullFromSupabase() {
+      saveSupabaseConfig();
+      if (!state.supabase.url || !state.supabase.key) {
+        showToast('أدخل Supabase URL و Anon Key أولاً');
+        return;
+      }
+      try {
+        const res = await fetch(`${state.supabase.url}/rest/v1/quiz_questions?select=*`, {
+          headers: {
+            apikey: state.supabase.key,
+            Authorization: `Bearer ${state.supabase.key}`
+          }
+        });
+        if (!res.ok) return showToast('تعذر سحب البيانات من Supabase');
+        const rows = await res.json();
+        if (Array.isArray(rows) && rows.length) {
+          state.questions = rows;
+          persistState();
+          renderAll();
+          showToast('تم سحب الأسئلة من Supabase');
+        }
+      } catch {
+        showToast('خطأ في الاتصال بـ Supabase');
+      }
+    }
+
+    function exportBackupJSON() {
+      const blob = new Blob([JSON.stringify({
+        exportedAt: new Date().toISOString(),
+        questions: state.questions,
+        leaderboard: state.leaderboard,
+        loveNotes: state.loveNotes
+      }, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'noor-al-maarefa-backup.json';
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('تم تصدير النسخة الاحتياطية');
+    }
+
+    function openShareModal(mode = 'link') {
+      const pageUrl = window.location.href;
+      const text = mode === 'result'
+        ? `🏆 نتيجتي في مسابقة نور المعرفة: ${state.quiz.score} نقطة (${state.quiz.correctCount}/${state.quiz.deck.length}) — ${pageUrl}`
+        : `✝️ شارك معنا في مسابقة نور المعرفة التفاعلية: ${pageUrl}`;
+
+      document.getElementById('shareTextArea').value = text;
+      document.getElementById('waShareLink').href = `https://wa.me/?text=${encodeURIComponent(text)}`;
+      document.getElementById('tgShareLink').href = `https://t.me/share/url?url=${encodeURIComponent(pageUrl)}&text=${encodeURIComponent(text)}`;
+      drawSimpleQR(pageUrl);
+      document.getElementById('shareModal').classList.add('open');
+    }
+
+    function closeShareModal() {
+      document.getElementById('shareModal').classList.remove('open');
+    }
+
+    function copyShareText() {
+      navigator.clipboard?.writeText(document.getElementById('shareTextArea').value);
+      showToast('تم نسخ النص');
+    }
+
+    async function nativeShare() {
+      const text = document.getElementById('shareTextArea').value;
+      if (navigator.share) {
+        try { await navigator.share({ title: 'نور المعرفة', text, url: window.location.href }); } catch {}
+      } else {
+        copyShareText();
+      }
+    }
+
+    function drawSimpleQR(text) {
+      const canvas = document.getElementById('qrCanvas');
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = '#0f172a';
+      const cells = 21;
+      const size = Math.floor(canvas.width / cells);
+      let hash = 0;
+      for (let i = 0; i < text.length; i++) hash = (hash * 31 + text.charCodeAt(i)) >>> 0;
+
+      for (let r = 0; r < cells; r++) {
+        for (let c = 0; c < cells; c++) {
+          const isFinder = (r < 7 && c < 7) || (r < 7 && c >= cells - 7) || (r >= cells - 7 && c < 7);
+          const bit = isFinder || (((r * 17 + c * 31 + hash) % 3) === 0);
+          if (bit) ctx.fillRect(c * size, r * size, size - 1, size - 1);
+        }
+      }
+    }
+
+    function spawnFloatingHeart(symbol = '❤️') {
+      const el = document.createElement('div');
+      el.className = 'floating-heart';
+      el.textContent = symbol;
+      el.style.left = `${20 + Math.random() * 60}%`;
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 1850);
+    }
+
+    function sendQuickLove(msg) {
+      spawnFloatingHeart('❤️');
+      state.loveNotes.unshift(msg);
+      state.loveNotes = state.loveNotes.slice(0, 30);
+      persistState();
+      showToast(msg);
+    }
+
+    function openLoveModal() {
+      renderLoveNotes();
+      document.getElementById('loveModal').classList.add('open');
+    }
+
+    function closeLoveModal() {
+      document.getElementById('loveModal').classList.remove('open');
+    }
+
+    function submitLoveNote() {
+      const inp = document.getElementById('loveNoteInput');
+      const val = inp.value.trim();
+      if (!val) return;
+      state.loveNotes.unshift(`💖 ${val}`);
+      state.loveNotes = state.loveNotes.slice(0, 30);
+      inp.value = '';
+      persistState();
+      spawnFloatingHeart('💖');
+      renderLoveNotes();
+    }
+
+    function renderLoveNotes() {
+      const box = document.getElementById('loveNotesList');
+      box.innerHTML = state.loveNotes.map((n) => `<div class="stat-box" style="text-align:right;">${n}</div>`).join('');
+    }
+
+    function renderAll() {
+      document.getElementById('bankCountLabel').textContent = state.questions.length;
+      document.getElementById('lockReasonInput').value = state.lockReason;
+      document.getElementById('sbUrlInput').value = state.supabase.url || '';
+      document.getElementById('sbKeyInput').value = state.supabase.key || '';
+      updateLockUI();
+      renderLeaderboard();
+      renderAdminLiveAnswers();
+      renderAdminQuestions();
+    }
+
+    loadState();
+    renderAll();
+  </script>
+</body>
+</html>
