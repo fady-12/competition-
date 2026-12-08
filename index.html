@@ -1,555 +1,319 @@
-
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>مسابقات الكنيسة</title>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<style>
-*{box-sizing:border-box}
-body{margin:0;background:#f2f5fb;color:#17243b;font-family:Tahoma,Arial}
-header{background:#172c50;color:white;text-align:center;padding:20px}
-main{max-width:850px;margin:20px auto;padding:12px}
-.card{background:white;border-radius:15px;padding:18px;margin:15px 0;box-shadow:0 3px 15px #0001}
-input,select,textarea,button{width:100%;padding:12px;margin:7px 0;border:1px solid #ccd4e0;border-radius:9px;font-size:16px}
-button{background:#2459a6;color:white;border:0;cursor:pointer;font-weight:bold}
-button.secondary{background:#65748b}
-button.danger{background:#b73535}
-.hidden{display:none!important}
-.question{border:1px solid #ddd;padding:14px;border-radius:10px;margin:12px 0}
-.option{display:block;padding:9px;background:#f3f6fb;margin:7px;border-radius:8px}
-#timer{text-align:center;font-size:25px;color:#c0392b}
-img{max-width:100%;border-radius:10px}
-</style>
-</head>
-<body>
-<header>
-<h1>✝ مسابقات الكنيسة</h1>
-<p>تعلم - شارك - اربح</p>
-</header>
-<main>
-
-<section id="login" class="card">
-<h2>تسجيل الدخول</h2>
-<input id="username" placeholder="اسم المستخدم">
-<input id="password" type="password" placeholder="كلمة المرور">
-<button onclick="loginUser()">دخول</button>
-<hr>
-<h3>إنشاء حساب مخدوم</h3>
-<input id="newname" placeholder="الاسم">
-<input id="newuser" placeholder="اسم المستخدم">
-<input id="newpass" type="password" placeholder="كلمة المرور">
-<button onclick="registerUser()">إنشاء حساب</button>
-<p id="authmsg"></p>
-</section>
-
-<section id="dashboard" class="hidden">
-<div class="card">
-<h2 id="welcome"></h2>
-<button class="secondary" onclick="logout()">تسجيل الخروج</button>
-</div>
-
-<section id="admin" class="hidden">
-<div class="card">
-<h2>إنشاء مسابقة</h2>
-<input id="contestTitle" placeholder="اسم المسابقة">
-<textarea id="contestDesc" placeholder="وصف المسابقة"></textarea>
-<input id="duration" type="number" value="30" min="1" placeholder="المدة بالدقائق">
-<button onclick="createContest()">إنشاء المسابقة</button>
-</div>
-
-<div class="card">
-<h2>بنك الأسئلة</h2>
-<select id="bankType">
-<option value="mcq">اختيار من متعدد</option>
-<option value="true_false">صح وغلط</option>
-<option value="short">إجابة قصيرة</option>
-<option value="essay">سؤال مقالي</option>
-</select>
-<input id="bankQuestion" placeholder="السؤال">
-<input id="bankAnswer" placeholder="الإجابة النموذجية">
-<input id="bankOptions" placeholder="الاختيارات مفصولة بعلامة |">
-<button onclick="saveBankQuestion()">حفظ في بنك الأسئلة</button>
-<div id="bankList"></div>
-</div>
-
-<div class="card">
-<h2>إضافة سؤال للمسابقة</h2>
-<select id="questionContest"></select>
-<select id="bankSelect">
-<option value="">اختر من بنك الأسئلة</option>
-</select>
-<button class="secondary" onclick="importBankQuestion()">استيراد السؤال</button>
-<textarea id="questionText" placeholder="اكتب السؤال"></textarea>
-<select id="questionType" onchange="changeType()">
-<option value="mcq">اختيار من متعدد</option>
-<option value="true_false">صح أم غلط</option>
-<option value="short">إجابة قصيرة</option>
-<option value="essay">سؤال مقالي</option>
-</select>
-<div id="optionsArea">
-<input id="opt1" placeholder="الاختيار الأول">
-<input id="opt2" placeholder="الاختيار الثاني">
-<input id="opt3" placeholder="الاختيار الثالث">
-<input id="opt4" placeholder="الاختيار الرابع">
-</div>
-<input id="correctAnswer" placeholder="الإجابة الصحيحة">
-<input id="points" type="number" value="1" min="1" placeholder="الدرجة">
-<label>صورة السؤال</label>
-<input id="questionImage" type="file" accept="image/*">
-<button onclick="addQuestion()">حفظ السؤال</button>
-</div>
-
-<div class="card">
-<h2>المسابقات</h2>
-<div id="adminContests"></div>
-</div>
-
-<div class="card">
-<h2>إجابات المخدومين <span id="newCount"></span></h2>
-<div id="submissions"></div>
-</div>
-</section>
-
-<section id="student" class="hidden">
-<div class="card">
-<h2>المسابقات المتاحة</h2>
-<div id="studentContests"></div>
-</div>
-<div id="quizArea" class="card hidden"></div>
-</section>
-
-<div class="card">
-<h2>🏆 أوائل المشاركين</h2>
-<div id="leaderboard"></div>
-</div>
-</section>
-</main>
-
-<script>
-// بيانات مشروع Supabase
-const SUPABASE_URL="ضع_رابط_مشروعك";
-const SUPABASE_KEY="ضع_مفتاح_PUBLISHABLE";
-const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
-
-let currentUser=null,profile=null;
-let activeContest=null,quizQuestions=[];
-let timerInterval=null,previousSubmissionCount=0;
-
-const $=id=>document.getElementById(id);
-const usernameEmail=name=>name.trim().toLowerCase()+"@members.local";
-
-function escapeHTML(v){
-return String(v??"").replace(/[&<>"']/g,c=>({
-"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
-}[c]));
-}
-
-async function loginUser(){
-const username=$("username").value.trim();
-const password=$("password").value;
-if(!username||!password)return alert("اكتب البيانات");
-const {data,error}=await db.auth.signInWithPassword({
-email:usernameEmail(username),password
-});
-if(error)return alert(error.message);
-await loadApp(data.user);
-}
-
-async function registerUser(){
-const name=$("newname").value.trim();
-const username=$("newuser").value.trim().toLowerCase();
-const password=$("newpass").value;
-if(!name||!username||password.length<6)
-return alert("أكمل البيانات وكلمة المرور 6 أحرف على الأقل");
-
-const {data,error}=await db.auth.signUp({
-email:usernameEmail(username),
-password,
-options:{data:{display_name:name}}
-});
-if(error)return alert(error.message);
-if(!data.user)return alert("تعذر إنشاء الحساب");
-
-const {error:pe}=await db.from("profiles").insert({
-id:data.user.id,username,role:"student"
-});
-if(pe)return alert(pe.message);
-alert("تم إنشاء الحساب. سجل الدخول الآن.");
-}
-
-async function loadApp(user){
-currentUser=user;
-const {data,error}=await db.from("profiles")
-.select("*").eq("id",user.id).single();
-if(error)return alert("تعذر تحميل الحساب");
-profile=data;
-
-$("login").classList.add("hidden");
-$("dashboard").classList.remove("hidden");
-$("welcome").textContent="أهلاً "+profile.username;
-
-const admin=profile.role==="admin";
-$("admin").classList.toggle("hidden",!admin);
-$("student").classList.toggle("hidden",admin);
-
-if(admin){
-await loadAdmin();
-setInterval(loadSubmissions,15000);
-}else{
-await loadStudentContests();
-}
-await loadLeaderboard();
-}
-
-async function logout(){
-await db.auth.signOut();
-location.reload();
-}
-
-function changeType(){
-const type=$("questionType").value;
-if(type==="mcq"){
-$("optionsArea").innerHTML=`
-<input id="opt1" placeholder="الاختيار الأول">
-<input id="opt2" placeholder="الاختيار الثاني">
-<input id="opt3" placeholder="الاختيار الثالث">
-<input id="opt4" placeholder="الاختيار الرابع">`;
-}else if(type==="true_false"){
-$("optionsArea").innerHTML="<p>الإجابات المتاحة: صح أو غلط</p>";
-}else{
-$("optionsArea").innerHTML="";
-}
-}
-
-async function createContest(){
-const title=$("contestTitle").value.trim();
-if(!title)return alert("اكتب اسم المسابقة");
-
-const {error}=await db.from("contests").insert({
-title,description:$("contestDesc").value,
-duration:Number($("duration").value)||30,
-is_active:true
-});
-if(error)return alert(error.message);
-$("contestTitle").value="";
-$("contestDesc").value="";
-await loadAdmin();
-}
-
-async function loadAdmin(){
-const {data,error}=await db.from("contests")
-.select("*").order("created_at",{ascending:false});
-if(error)return alert(error.message);
-
-$("questionContest").innerHTML="";
-$("adminContests").innerHTML="";
-
-data.forEach(c=>{
-$("questionContest").innerHTML+=
-`<option value="${c.id}">${escapeHTML(c.title)}</option>`;
-$("adminContests").innerHTML+=`
-<div class="question">
-<b>${escapeHTML(c.title)}</b>
-<p>المدة: ${c.duration} دقيقة</p>
-<button onclick="toggleContest('${c.id}',${c.is_active})">
-${c.is_active?"إيقاف":"فتح"} المسابقة</button>
-<button class="danger" onclick="deleteContest('${c.id}')">حذف</button>
-</div>`;
-});
-await loadBank();
-await loadSubmissions();
-}
-
-async function toggleContest(id,status){
-const {error}=await db.from("contests")
-.update({is_active:!status}).eq("id",id);
-if(error)return alert(error.message);
-await loadAdmin();
-}
-
-async function deleteContest(id){
-if(!confirm("هل تريد حذف المسابقة؟"))return;
-const {error}=await db.from("contests").delete().eq("id",id);
-if(error)return alert(error.message);
-await loadAdmin();
-}
-
-async function saveBankQuestion(){
-const question=$("bankQuestion").value.trim();
-const answer=$("bankAnswer").value.trim();
-const type=$("bankType").value;
-const options=$("bankOptions").value.split("|").map(x=>x.trim()).filter(Boolean);
-if(!question||!answer)return alert("أكمل السؤال والإجابة");
-if(type==="mcq"&&(!options.includes(answer)||options.length<2))
-return alert("الإجابة يجب أن تكون ضمن الاختيارات");
-if(type==="true_false"&&!["صح","غلط"].includes(answer))
-return alert("الإجابة صح أو غلط");
-
-const {error}=await db.from("question_bank").insert({
-question,answer,question_type:type,options
-});
-if(error)return alert(error.message);
-$("bankQuestion").value="";
-$("bankAnswer").value="";
-$("bankOptions").value="";
-await loadBank();
-}
-
-async function loadBank(){
-const {data,error}=await db.from("question_bank")
-.select("*").order("created_at",{ascending:false});
-if(error)return;
-$("bankSelect").innerHTML='<option value="">اختر من بنك الأسئلة</option>';
-$("bankList").innerHTML="";
-data.forEach(q=>{
-$("bankSelect").innerHTML+=
-`<option value="${q.id}">${escapeHTML(q.question)}</option>`;
-$("bankList").innerHTML+=
-`<p>${escapeHTML(q.question)}</p>`;
-});
-}
-
-async function importBankQuestion(){
-const id=$("bankSelect").value;
-if(!id)return alert("اختر سؤالاً");
-const {data,error}=await db.from("question_bank")
-.select("*").eq("id",id).single();
-if(error)return alert(error.message);
-
-$("questionText").value=data.question;
-$("questionType").value=data.question_type;
-changeType();
-if(data.question_type==="mcq"){
-data.options.forEach((o,i)=>{
-if($("opt"+(i+1))) $("opt"+(i+1)).value=o;
-});
-}
-$("correctAnswer").value=data.answer;
-}
-
-async function addQuestion(){
-const contest=$("questionContest").value;
-const question=$("questionText").value.trim();
-const type=$("questionType").value;
-const correct=$("correctAnswer").value.trim();
-const points=Number($("points").value)||1;
-
-if(!contest||!question||!correct)
-return alert("أكمل البيانات");
-
-let options=[];
-if(type==="mcq"){
-options=["opt1","opt2","opt3","opt4"]
-.map(id=>$(id)?.value.trim()).filter(Boolean);
-if(options.length<2||!options.includes(correct))
-return alert("راجع الاختيارات والإجابة الصحيحة");
-}
-if(type==="true_false"&&!["صح","غلط"].includes(correct))
-return alert("اكتب صح أو غلط");
-
-let image_url=null;
-const file=$("questionImage").files[0];
-if(file){
-if(file.size>5*1024*1024)return alert("الصورة أكبر من 5 ميجا");
-const path=crypto.randomUUID()+"-"+file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
-const {error}=await db.storage.from("quiz-images").upload(path,file);
-if(error)return alert(error.message);
-image_url=db.storage.from("quiz-images").getPublicUrl(path).data.publicUrl;
-}
-
-const {data,error}=await db.from("questions").insert({
-contest_id:contest,question,question_type:type,
-options,image_url,points
-}).select().single();
-if(error)return alert(error.message);
-
-const {error:keyError}=await db.from("question_answers").insert({
-question_id:data.id,correct_answer:correct
-});
-if(keyError)return alert(keyError.message);
-
-alert("تم حفظ السؤال");
-$("questionText").value="";
-$("correctAnswer").value="";
-$("questionImage").value="";
-await loadAdmin();
-}
-
-async function loadStudentContests(){
-const {data,error}=await db.from("contests")
-.select("*").eq("is_active",true);
-if(error)return alert(error.message);
-$("studentContests").innerHTML="";
-data.forEach(c=>{
-$("studentContests").innerHTML+=`
-<div class="question">
-<h3>${escapeHTML(c.title)}</h3>
-<p>${escapeHTML(c.description||"")}</p>
-<p>المدة: ${c.duration} دقيقة</p>
-<button onclick="startQuiz('${c.id}')">ابدأ المسابقة</button>
-</div>`;
-});
-}
-
-async function startQuiz(id){
-const {data:existing}=await db.from("submissions")
-.select("id").eq("contest_id",id)
-.eq("student_id",currentUser.id).maybeSingle();
-if(existing)return alert("لقد أرسلت إجاباتك بالفعل");
-
-const {data:contest,error:ce}=await db.from("contests")
-.select("*").eq("id",id).single();
-if(ce||!contest.is_active)return alert("المسابقة مغلقة");
-
-const {data,error}=await db.from("questions")
-.select("*").eq("contest_id",id);
-if(error)return alert(error.message);
-if(!data.length)return alert("لا توجد أسئلة");
-
-activeContest=contest;
-quizQuestions=data;
-
-let html=`<h2>${escapeHTML(contest.title)}</h2>
-<div id="timer"></div><form id="quizForm">`;
-
-data.forEach((q,i)=>{
-html+=`<div class="question"><h3>${i+1}. ${escapeHTML(q.question)}</h3>`;
-if(q.image_url)html+=`<img src="${escapeHTML(q.image_url)}">`;
-
-if(q.question_type==="mcq"||q.question_type==="true_false"){
-const opts=q.question_type==="mcq"?q.options:["صح","غلط"];
-opts.forEach(o=>{
-html+=`<label class="option">
-<input type="radio" name="q_${q.id}" value="${escapeHTML(o)}" style="width:auto">
-${escapeHTML(o)}</label>`;
-});
-}else{
-html+=`<textarea name="q_${q.id}" placeholder="اكتب إجابتك"></textarea>`;
-}
-html+="</div>";
-});
-
-html+='<button type="submit">إرسال الإجابات</button></form>';
-$("quizArea").innerHTML=html;
-$("quizArea").classList.remove("hidden");
-$("quizForm").onsubmit=async e=>{
-e.preventDefault();await submitQuiz();
-};
-startTimer(contest.duration);
-}
-
-function startTimer(minutes){
-clearInterval(timerInterval);
-let remaining=minutes*60;
-const update=()=>{
-const timer=$("timer");
-if(!timer)return;
-timer.textContent=`الوقت المتبقي ${Math.floor(remaining/60)}:${String(remaining%60).padStart(2,"0")}`;
-if(remaining<=0){
-clearInterval(timerInterval);submitQuiz();return;
-}
-remaining--;
-};
-update();
-timerInterval=setInterval(update,1000);
-}
-
-async function submitQuiz(){
-clearInterval(timerInterval);
-const form=$("quizForm");
-if(!form||form.dataset.sent==="yes")return;
-form.dataset.sent="yes";
-
-const answers={};
-quizQuestions.forEach(q=>{
-const field=form.elements["q_"+q.id];
-if(!field)return;
-if(field.length&&field[0]?.type==="radio")answers[q.id]=field.value;
-else answers[q.id]=field.value.trim();
-});
-
-$("quizArea").innerHTML="<h3>جارٍ إرسال الإجابات...</h3>";
-const {data,error}=await db.rpc("grade_submission",{
-p_contest_id:activeContest.id,p_answers:answers
-});
-if(error){
-$("quizArea").innerHTML="<p>تعذر الإرسال: "+escapeHTML(error.message)+"</p>";
-return;
-}
-$("quizArea").innerHTML=`
-<h2>تم إرسال إجاباتك بنجاح</h2>
-<p>درجتك المبدئية: ${data}</p>
-<p>النتيجة النهائية بعد التصحيح اليدوي.</p>`;
-await loadLeaderboard();
-}
-
-async function loadSubmissions(){
-const {data,error}=await db.from("submissions")
-.select("*,profiles(username),contests(title)")
-.order("submitted_at",{ascending:false});
-if(error)return;
-
-if(data.length>previousSubmissionCount&&previousSubmissionCount!==0)
-$("newCount").textContent="🔔 إجابة جديدة!";
-previousSubmissionCount=data.length;
-
-$("submissions").innerHTML="";
-for(const s of data){
-const {data:qs}=await db.from("questions")
-.select("id,question").eq("contest_id",s.contest_id);
-let detail="";
-(qs||[]).forEach(q=>{
-detail+=`<p><b>${escapeHTML(q.question)}</b><br>
-إجابة المخدوم: ${escapeHTML(s.answers[q.id]||"لم يجب")}</p>`;
-});
-
-$("submissions").innerHTML+=`
-<div class="question">
-<h3>${escapeHTML(s.profiles?.username||"مخدوم")}</h3>
-<p>المسابقة: ${escapeHTML(s.contests?.title||"")}</p>
-<p>الدرجة: ${s.score} - ${escapeHTML(s.status)}</p>
-${detail}
-<input type="number" min="0" id="score_${s.id}" value="${s.score}">
-<button onclick="gradeManual('${s.id}')">اعتماد الدرجة</button>
-</div>`;
-}
-}
-
-async function gradeManual(id){
-const score=Number($("score_"+id).value);
-if(!Number.isInteger(score)||score<0)return alert("أدخل درجة صحيحة");
-const {error}=await db.from("submissions")
-.update({score,status:"graded"}).eq("id",id);
-if(error)return alert(error.message);
-alert("تم اعتماد الدرجة");
-await loadSubmissions();
-await loadLeaderboard();
-}
-
-async function loadLeaderboard(){
-const {data,error}=await db.from("submissions")
-.select("student_id,score,profiles(username)")
-.order("score",{ascending:false});
-if(error)return;
-
-const totals={};
-data.forEach(s=>{
-if(!totals[s.student_id])totals[s.student_id]={
-name:s.profiles?.username||"مخدوم",score:0
-};
-totals[s.student_id].score+=s.score||0;
-});
-const sorted=Object.values(totals).sort((a,b)=>b.score-a.score);
-$("leaderboard").innerHTML=sorted.length?
-sorted.map((s,i)=>`<p>${i+1}. ${escapeHTML(s.name)} — ${s.score} درجة</p>`).join("")
-:"لا توجد نتائج حتى الآن";
-}
-
-db.auth.getSession().then(({data})=>{
-if(data.session)loadApp(data.session.user);
-});
-</script>
-</body>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+    <meta http-equiv="Pragma" content="no-cache" />
+    <meta http-equiv="Expires" content="0" />
+    <title>Cookie check</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+      :root {
+        color-scheme: light dark;
+      }
+
+      body {
+        font-family: 'Inter', Helvetica, Arial, sans-serif;
+        background: light-dark(#F8F8F7, #191919);
+        color: light-dark(#1f1f1f, #e3e3e3);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        box-sizing: border-box;
+        min-height: 100vh;
+        margin: 0;
+        padding: 20px;
+        text-align: center;
+      }
+
+      .container {
+        background: light-dark(#FFFFFF, #1F1F1F);
+        padding: 32px;
+        border-radius: 16px;
+        border: 1px solid light-dark(#E2E3E4, #3E3E3E);
+        max-width: min(80%, 500px);
+        width: 100%;
+        color: light-dark(#2B2D31, #D4D4D4);
+      }
+
+      h1 {
+        font-size: 20px;
+        font-weight: 500;
+        margin-top: 1rem;
+        margin-bottom: 1rem;
+        color: light-dark(#2B2D31, #D4D4D4);
+      }
+
+      p {
+        font-size: 14px;
+        color: light-dark(#2B2D31, #D4D4D4);
+        line-height: 21px;
+        margin: 0 0 1.5rem 0;
+      }
+
+      .icon {
+        margin-bottom: 1rem;
+        line-height: 0;
+      }
+
+      .button-container {
+        display: flex;
+        justify-content: flex-end;
+        gap: 10px;
+        margin-top: 2rem;
+      }
+
+      button {
+        background-color: light-dark(#fff, #323232);
+        color: light-dark(#2B2D31, #FCFCFC);
+        border: 1px solid light-dark(#E2E3E4, #3E3E3E);
+        border-radius: 12px;
+        padding: 8px 12px;
+        font-size: 14px;
+        line-height: 21px;
+        cursor: pointer;
+        transition: background-color 0.2s;
+        font-weight: 400;
+        font-family: 'Inter', Helvetica, Arial, sans-serif;
+        width: 100%;
+      }
+
+      button:hover {
+        background-color: light-dark(#EAEAEB, #424242);
+      }
+
+      .hidden {
+        display: none;
+      }
+
+      /* Loading Spinner Animation */
+      .spinner {
+        margin: 0 auto 1.5rem auto;
+        width: 40px;
+        height: 40px;
+        border: 4px solid light-dark(#f0f0f0, #262626);
+        border-top: 4px solid light-dark(#076eff, #87a9ff); /* Blue color */
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+      }
+
+      .logo {
+        border-radius: 10px;
+        display: block;
+        margin: 0 auto 2rem auto;
+      }
+
+      .logo.hidden {
+        display: none;
+      }
+
+      @keyframes spin {
+        0% {
+          transform: rotate(0deg);
+        }
+        100% {
+          transform: rotate(360deg);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <img
+        class="logo"
+        src="https://www.gstatic.com/images/branding/productlogos/ai_studio/v1/web-512dp/logo_ai_studio_color_1x_web_512dp.png"
+        alt="AI Studio Logo"
+        width="256"
+        height="256"
+      />
+      <div class="spinner"></div>
+      <div id="error-ui" class="hidden">
+        <div class="icon">
+          <svg
+            version="1.1"
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 24 24"
+            width="48px"
+            height="48px"
+            fill="#D73A49"
+          >
+            <path
+              d="M12,2C6.486,2,2,6.486,2,12s4.486,10,10,10s10-4.486,10-10S17.514,2,12,2z M13,17h-2v-2h2V17z M13,13h-2V7h2V13z"
+            />
+          </svg>
+        </div>
+        <div id="stepOne" class="text-container">
+          <h1>Action required to load your app</h1>
+          <p>
+            It looks like your browser is blocking a required security cookie, which is common on
+            older versions of iOS and Safari.
+          </p>
+          <div class="button-container">
+            <button id="authInSeparateWindowButton" onclick="redirectToReturnUrl(true)">Authenticate in new window</button>
+          </div>
+        </div>
+        <div id="stepTwo" class="text-container hidden">
+          <h1>Action required to load your app</h1>
+          <p>
+            It looks like your browser is blocking a required security cookie, which is common on
+            older versions of iOS and Safari.
+          </p>
+          <div class="button-container">
+            <button id="interactButton" onclick="redirectToReturnUrl(false)">Close and continue</button>
+          </div>
+        </div>
+        <div id="stepThree" class="text-container hidden">
+          <h1>Almost there!</h1>
+          <p>
+            Grant permission for the required security cookie below.
+          </p>
+          <div class="button-container">
+            <button id="grantPermissionButton" onclick="grantStorageAccess()">Grant permission</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script>
+      const AUTH_FLOW_TEST_COOKIE_NAME = '__SECURE-aistudio_auth_flow_may_set_cookies';
+      const COOKIE_VALUE = 'true';
+
+      function getCookie(name) {
+        const cookies = document.cookie.split(';');
+        for (let i = 0; i < cookies.length; i++) {
+          let cookie = cookies[i].trim();
+          if (cookie.startsWith(name + '=')) {
+            return cookie.substring(name.length + 1);
+          }
+        }
+        return null;
+      }
+
+      function setAuthFlowTestCookie() {
+        // Set the cookie's TTL to 1 minute. This is a short lived cookie because it is only used
+        // when the user does not have an auth token or their auth token needs to be reset.
+        // Making this cookie too long-lived allows the user to get into a state where they can't
+        // mint a new auth token.
+        document.cookie = `${AUTH_FLOW_TEST_COOKIE_NAME}=${COOKIE_VALUE}; Path=/; Secure; SameSite=None; Domain=${window.location.hostname}; Partitioned; Max-Age=60;`;
+      }
+
+      /**
+       * Returns true if the test cookie is set, false otherwise.
+       */
+      function authFlowTestCookieIsSet() {
+        return getCookie(AUTH_FLOW_TEST_COOKIE_NAME) === COOKIE_VALUE;
+      }
+
+      /**
+       * Returns the return_url query param as a URL if it has the same scheme and origin as this
+       * page, or null otherwise. The auth script only sends users here with a return url on the
+       * applet's own origin, so any other url (another site, or a scheme such as javascript:,
+       * data: or blob:) is rejected.
+       */
+      function getSameOriginReturnUrl() {
+        const returnUrlStr = new URLSearchParams(window.location.search).get('return_url');
+        if (!returnUrlStr) {
+          return null;
+        }
+        let returnUrl;
+        try {
+          returnUrl = new URL(returnUrlStr);
+        } catch (err) {
+          return null;
+        }
+        if (
+          returnUrl.protocol !== window.location.protocol ||
+          returnUrl.origin !== window.location.origin
+        ) {
+          return null;
+        }
+        return returnUrl;
+      }
+
+      /**
+       * Redirects to the return url. If autoClose is true, then the return url will be opened in a
+       * new window, and it will be closed automatically when the page loads.
+       * Options:
+       *   storageAccessGranted: if true, appends __storage_access_granted=1 to
+       *   the return url so the Lua auth script can set the test cookie
+       *   server-side (needed for Safari/iOS where document.cookie is blocked).
+       */
+      async function redirectToReturnUrl(autoClose, storageAccessGranted = false) {
+        const returnUrl = getSameOriginReturnUrl();
+        if (!returnUrl) {
+          console.error('Return URL blocked: it must be on the same origin as this page');
+          return;
+        }
+
+        if (storageAccessGranted) {
+          returnUrl.searchParams.set('__storage_access_granted', '1');
+        }
+
+        if (autoClose) {
+          returnUrl.searchParams.set('__auto_close', '1');
+          const url = new URL(window.location.href);
+          url.searchParams.set('return_url', returnUrl.toString());
+          // Land on the cookie check page first, so the user can interact with it before proceeding
+          // to the return url where cookies can be set.
+          window.open(url.toString(), '_blank');
+          const hasAccess = await document.hasStorageAccess();
+          document.querySelector('#stepOne').classList.add('hidden');
+          if (!hasAccess) {
+            document.querySelector('#stepThree').classList.remove('hidden');
+          } else {
+            window.location.reload();
+          }
+        } else {
+          window.location.href = returnUrl.toString();
+        }
+      }
+
+      /**
+       * Grants the browser permission to set cookies. If successful, then it redirects to the
+       * return url.
+       */
+      async function grantStorageAccess() {
+        try {
+          await document.requestStorageAccess();
+          // Recent Safari/iOS versions block document.cookie entirely in
+          // cross-site iframes, even after requestStorageAccess(). Only
+          // server-side Set-Cookie headers work. Signal to the Lua auth script
+          // via query param so it can set the test cookie server-side.
+          redirectToReturnUrl(false, /* storageAccessGranted= */ true);
+        } catch (err) {
+          console.log('error after button click: ', err);
+        }
+      }
+
+      /**
+       * Verifies that the browser can set cookies. If it can, then it redirects to the return url.
+       * If it can't, then it shows the error UI.
+       */
+      function verifyCanSetCookies() {
+        setAuthFlowTestCookie();
+        if (authFlowTestCookieIsSet()) {
+          // Check if we are on the auto-close flow, and if so show the interact button.
+          const returnUrl = getSameOriginReturnUrl();
+          const autoClose = returnUrl !== null && returnUrl.searchParams.has('__auto_close');
+          if (autoClose) {
+            document.querySelector('#stepOne').classList.add('hidden');
+            document.querySelector('#stepTwo').classList.remove('hidden');
+          } else {
+            redirectToReturnUrl(false);
+            return;
+          }
+        }
+        // The cookie could not be set, so initiate the recovery flow.
+        document.querySelector('.logo').classList.add('hidden');
+        document.querySelector('.spinner').classList.add('hidden');
+        document.querySelector('#error-ui').classList.remove('hidden');
+      }
+
+      // Start the cookie verification process.
+      verifyCanSetCookies();
+    </script>
+  </body>
 </html>
