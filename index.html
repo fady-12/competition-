@@ -1,319 +1,1234 @@
 <!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-    <meta http-equiv="Pragma" content="no-cache" />
-    <meta http-equiv="Expires" content="0" />
-    <title>Cookie check</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-    <style>
-      :root {
-        color-scheme: light dark;
-      }
-
-      body {
-        font-family: 'Inter', Helvetica, Arial, sans-serif;
-        background: light-dark(#F8F8F7, #191919);
-        color: light-dark(#1f1f1f, #e3e3e3);
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        box-sizing: border-box;
-        min-height: 100vh;
-        margin: 0;
-        padding: 20px;
-        text-align: center;
-      }
-
-      .container {
-        background: light-dark(#FFFFFF, #1F1F1F);
-        padding: 32px;
-        border-radius: 16px;
-        border: 1px solid light-dark(#E2E3E4, #3E3E3E);
-        max-width: min(80%, 500px);
-        width: 100%;
-        color: light-dark(#2B2D31, #D4D4D4);
-      }
-
-      h1 {
-        font-size: 20px;
-        font-weight: 500;
-        margin-top: 1rem;
-        margin-bottom: 1rem;
-        color: light-dark(#2B2D31, #D4D4D4);
-      }
-
-      p {
-        font-size: 14px;
-        color: light-dark(#2B2D31, #D4D4D4);
-        line-height: 21px;
-        margin: 0 0 1.5rem 0;
-      }
-
-      .icon {
-        margin-bottom: 1rem;
-        line-height: 0;
-      }
-
-      .button-container {
-        display: flex;
-        justify-content: flex-end;
-        gap: 10px;
-        margin-top: 2rem;
-      }
-
-      button {
-        background-color: light-dark(#fff, #323232);
-        color: light-dark(#2B2D31, #FCFCFC);
-        border: 1px solid light-dark(#E2E3E4, #3E3E3E);
-        border-radius: 12px;
-        padding: 8px 12px;
-        font-size: 14px;
-        line-height: 21px;
-        cursor: pointer;
-        transition: background-color 0.2s;
-        font-weight: 400;
-        font-family: 'Inter', Helvetica, Arial, sans-serif;
-        width: 100%;
-      }
-
-      button:hover {
-        background-color: light-dark(#EAEAEB, #424242);
-      }
-
-      .hidden {
-        display: none;
-      }
-
-      /* Loading Spinner Animation */
-      .spinner {
-        margin: 0 auto 1.5rem auto;
-        width: 40px;
-        height: 40px;
-        border: 4px solid light-dark(#f0f0f0, #262626);
-        border-top: 4px solid light-dark(#076eff, #87a9ff); /* Blue color */
-        border-radius: 50%;
-        animation: spin 1s linear infinite;
-      }
-
-      .logo {
-        border-radius: 10px;
-        display: block;
-        margin: 0 auto 2rem auto;
-      }
-
-      .logo.hidden {
-        display: none;
-      }
-
-      @keyframes spin {
-        0% {
-          transform: rotate(0deg);
-        }
-        100% {
-          transform: rotate(360deg);
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>الكنيسة الرسولية الأولى بالعزية — البوابة المتكاملة</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['IBM Plex Sans Arabic', 'Tahoma', 'sans-serif'],
+            display: ['Cairo', 'Tahoma', 'sans-serif']
+          }
         }
       }
-    </style>
-  </head>
-  <body>
-    <div class="container">
-      <img
-        class="logo"
-        src="https://www.gstatic.com/images/branding/productlogos/ai_studio/v1/web-512dp/logo_ai_studio_color_1x_web_512dp.png"
-        alt="AI Studio Logo"
-        width="256"
-        height="256"
-      />
-      <div class="spinner"></div>
-      <div id="error-ui" class="hidden">
-        <div class="icon">
-          <svg
-            version="1.1"
-            xmlns="http://www.w3.org/2000/svg"
-            viewBox="0 0 24 24"
-            width="48px"
-            height="48px"
-            fill="#D73A49"
-          >
-            <path
-              d="M12,2C6.486,2,2,6.486,2,12s4.486,10,10,10s10-4.486,10-10S17.514,2,12,2z M13,17h-2v-2h2V17z M13,13h-2V7h2V13z"
-            />
-          </svg>
-        </div>
-        <div id="stepOne" class="text-container">
-          <h1>Action required to load your app</h1>
-          <p>
-            It looks like your browser is blocking a required security cookie, which is common on
-            older versions of iOS and Safari.
-          </p>
-          <div class="button-container">
-            <button id="authInSeparateWindowButton" onclick="redirectToReturnUrl(true)">Authenticate in new window</button>
-          </div>
-        </div>
-        <div id="stepTwo" class="text-container hidden">
-          <h1>Action required to load your app</h1>
-          <p>
-            It looks like your browser is blocking a required security cookie, which is common on
-            older versions of iOS and Safari.
-          </p>
-          <div class="button-container">
-            <button id="interactButton" onclick="redirectToReturnUrl(false)">Close and continue</button>
-          </div>
-        </div>
-        <div id="stepThree" class="text-container hidden">
-          <h1>Almost there!</h1>
-          <p>
-            Grant permission for the required security cookie below.
-          </p>
-          <div class="button-container">
-            <button id="grantPermissionButton" onclick="grantStorageAccess()">Grant permission</button>
-          </div>
-        </div>
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.4/build/qrcode.min.js"></script>
+  <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+  <style>
+    body { font-family: 'IBM Plex Sans Arabic', Tahoma, sans-serif; }
+    h1, h2, h3, h4, .font-display { font-family: 'Cairo', Tahoma, sans-serif; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    @media print { header nav, #sync-bar, .no-print { display: none !important; } }
+  </style>
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 antialiased">
+
+  <!-- شريط الحالة والمزامنة والوضع الليلي -->
+  <div id="sync-bar" class="sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur dark:border-slate-800 dark:bg-slate-950/95">
+    <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 px-4 py-2 text-xs">
+      <div class="flex flex-wrap items-center gap-3">
+        <span id="netStatusBadge" class="font-bold">🟢 متصل</span>
+        <span class="text-slate-300 dark:text-slate-700">|</span>
+        <span id="todayDateLabel" class="tabular-nums text-slate-600 dark:text-slate-400"></span>
+        <span class="text-slate-300 dark:text-slate-700">|</span>
+        <span id="lastSyncLabel" class="tabular-nums text-slate-500"></span>
+        <span id="queueCountBadge" class="rounded bg-amber-100 px-2 py-0.5 font-semibold text-amber-900 dark:bg-amber-900/40 dark:text-amber-200">طابور: 0</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <button onclick="syncOfflineQueueNow()" class="rounded-lg border border-slate-200 bg-slate-100 px-3 py-1 font-semibold hover:bg-slate-200 dark:border-slate-700 dark:bg-slate-800 cursor-pointer">🔄 مزامنة الآن</button>
+        <button onclick="toggleTheme()" id="themeBtn" class="rounded-lg border border-slate-200 bg-slate-100 px-3 py-1 font-semibold hover:bg-slate-200 dark:border-slate-700 dark:bg-slate-800 cursor-pointer">🌙 ليلي</button>
       </div>
     </div>
-    <script>
-      const AUTH_FLOW_TEST_COOKIE_NAME = '__SECURE-aistudio_auth_flow_may_set_cookies';
-      const COOKIE_VALUE = 'true';
+  </div>
 
-      function getCookie(name) {
-        const cookies = document.cookie.split(';');
-        for (let i = 0; i < cookies.length; i++) {
-          let cookie = cookies[i].trim();
-          if (cookie.startsWith(name + '=')) {
-            return cookie.substring(name.length + 1);
-          }
-        }
-        return null;
+  <!-- الترويسة وبانر الإعلانات وآية اليوم -->
+  <header class="border-b border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">
+    <div id="churchAnnouncementBar" class="hidden bg-amber-500 px-4 py-2 text-center text-xs font-bold text-slate-950"></div>
+    <div class="mx-auto max-w-7xl px-4 py-4">
+      <div class="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+        <div>
+          <h1 class="font-display text-2xl font-extrabold text-emerald-800 dark:text-emerald-400">⛪ الكنيسة الرسولية الأولى بالعزية</h1>
+          <p class="text-xs text-slate-500 dark:text-slate-400">بوابة الخدمة المتكاملة — حضور QR · ١٥٠ سؤال يومي · كأس العالم · القضايا · لوحة الخادم</p>
+        </div>
+        <div class="max-w-xl rounded-xl border border-emerald-200 bg-emerald-50/70 px-4 py-2.5 text-xs dark:border-emerald-900/60 dark:bg-emerald-950/40">
+          <div class="font-bold text-emerald-800 dark:text-emerald-300">📖 آية اليوم</div>
+          <div id="dailyVerseText" class="mt-0.5 leading-relaxed text-slate-800 dark:text-slate-200"></div>
+        </div>
+      </div>
+      <nav id="mainNav" class="mt-4 flex flex-wrap gap-1.5 border-t border-slate-100 pt-3 dark:border-slate-800"></nav>
+    </div>
+  </header>
+
+  <div id="toastBox" class="fixed bottom-4 left-4 z-50 hidden max-w-sm rounded-xl bg-slate-900 px-4 py-3 text-xs font-semibold text-white shadow-lg dark:bg-emerald-700"></div>
+
+  <main class="mx-auto max-w-7xl px-4 py-6 space-y-6">
+    <section id="tab-register" class="tab-panel space-y-6"></section>
+    <section id="tab-slides" class="tab-panel hidden space-y-6"></section>
+    <section id="tab-quiz100" class="tab-panel hidden space-y-6"></section>
+    <section id="tab-quiz" class="tab-panel hidden space-y-6"></section>
+    <section id="tab-worldcup" class="tab-panel hidden space-y-6"></section>
+    <section id="tab-casefile" class="tab-panel hidden space-y-6"></section>
+    <section id="tab-assistant" class="tab-panel hidden space-y-6"></section>
+    <section id="tab-leaderboard" class="tab-panel hidden space-y-6"></section>
+    <section id="tab-chat" class="tab-panel hidden space-y-6"></section>
+    <section id="tab-admin" class="tab-panel hidden space-y-6"></section>
+  </main>
+
+  <script>
+    'use strict';
+
+    // ==================== 1. الثوابت وإدارة التخزين والمزامنة ====================
+    const STORAGE_KEY = 'apostolic_azeya_portal_v1';
+    const QUEUE_KEY = 'offlineSyncQueue';
+    const ACTIVE_MEMBER_KEY = 'azeya_active_member_id';
+    const THEME_KEY = 'azeya_theme_mode';
+    const HISTORY_90D_KEY = 'azeya_asked_90d';
+    const STAGES = ['إعدادي', 'ثانوي', 'جامعة', 'خريجين'];
+
+    const DAILY_VERSES = [
+      '«اَلرَّبُّ نُورِي وَخَلاَصِي، مِمَّنْ أَخَافُ؟» — مزمور ٢٧: ١',
+      '«أَسْتَطِيعُ كُلَّ شَيْءٍ فِي الْمَسِيحِ الَّذِي يُقَوِّينِي.» — فيلبي ٤: ١٣',
+      '«لاَ تَخَفْ لأَنِّي مَعَكَ، لاَ تَتَلَفَّتْ لأَنِّي إِلهُكَ.» — إشعياء ٤١: ١٠',
+      '«كُونُوا لُطَفَاءَ بَعْضُكُمْ نَحْوَ بَعْضٍ، شَفُوقِينَ مُتَسَامِحِينَ.» — أفسس ٤: ٣٢',
+      '«سِرَاجٌ لِرِجْلِي كَلاَمُكَ وَنُورٌ لِسَبِيلِي.» — مزمور ١١٩: ١٠٥',
+      '«تَشَدَّدُوا وَتَشَجَّعُوا، لاَ تَخَافُوا لأَنَّ الرَّبَّ إِلهَكُمْ سَائِرٌ مَعَكُمْ.» — تثنية ٣١: ٦',
+      '«مَحَبَّةً أَبَدِيَّةً أَحْبَبْتُكِ، مِنْ أَجْلِ ذلِكَ أَدَمْتُ لَكِ الرَّحْمَةَ.» — إرميا ٣١: ٣'
+    ];
+
+    // 50 سؤالاً أساسياً لبطولة كأس العالم + بذور الدروس + بنك 150 سؤالاً يومياً
+    const BASE_FACTS = [
+      ['تكوين ١: ١', 'ما أول شيء خلقه الله في البدء؟', 'السماوات والأرض', 'الحيوانات', 'الأنهار', 'الكواكب', 'easy', 'العهد القديم'],
+      ['تكوين ٦: ١٤', 'من بنى الفلك بأمر الله لينجو من الطوفان؟', 'نوح', 'إبراهيم', 'لوط', 'سام', 'easy', 'العهد القديم'],
+      ['تكوين ٢٢: ٢', 'من هو ابن الموعد لإبراهيم وسارة؟', 'إسحق', 'إسماعيل', 'يعقوب', 'يوسف', 'easy', 'العهد القديم'],
+      ['تكوين ٣٧: ٣', 'ماذا صنع يعقوب لابنه يوسف محبةً له؟', 'قميصاً ملوناً', 'تاجاً فضياً', 'خاتماً', 'عصا من ذهب', 'easy', 'العهد القديم'],
+      ['خروج ٣: ٢', 'كيف ظهر الله لموسى عند حوريب؟', 'في عليقة تتقد بالنار ولا تحترق', 'في نهر جاف', 'في ريح باردة', 'في قوس قزح', 'medium', 'العهد القديم'],
+      ['خروج ٢٠: ١', 'كم عدد الوصايا التي استلمها موسى على الجبل؟', '١٠ وصايا', '٧ وصايا', '١٢ وصية', '٥ وصايا', 'easy', 'العهد القديم'],
+      ['يشوع ٦: ٢٠', 'أي مدينة انهارت أسوارها بعد دوران الشعب ٧ أيام؟', 'أريحا', 'شكيم', 'حبرون', 'عاي', 'medium', 'العهد القديم'],
+      ['١ صموئيل ١٧: ٤٩', 'بماذا هزم داود الفتى جليات الجبار؟', 'بحجر ومقلاع', 'بسيف شاول', 'برمح نحاسي', 'بقوس', 'easy', 'العهد القديم'],
+      ['١ ملوك ٦: ١', 'من هو الملك الذي بنى هيكل الرب في أورشليم؟', 'سليمان', 'داود', 'آسا', 'حزقيا', 'easy', 'العهد القديم'],
+      ['١ ملوك ١٧: ٦', 'من أعال النبي إيليا عند نهر كريت؟', 'الغربان', 'الحمام', 'النسور', 'الجراد', 'medium', 'العهد القديم'],
+      ['دانيال ٣: ٢٥', 'من الذين أُلقوا في أتون النار وخرجوا سالمين؟', 'الثلاثة فتية', 'موسى وهارون', 'عزرا ونحميا', 'داود ويوناثان', 'easy', 'العهد القديم'],
+      ['دانيال ٦: ٢٢', 'أين أُلقي دانيال بسبب أمانته في الصلاة؟', 'جب الأسود', 'سجن مصر', 'البحر', 'بئر يهوذا', 'easy', 'العهد القديم'],
+      ['يونان ١: ١٧', 'كم يوماً مكث يونان في جوف الحوت؟', '٣ أيام و٣ ليالٍ', 'يوم واحد', '٧ أيام', '٤٠ يوماً', 'easy', 'العهد القديم'],
+      ['مزمور ٢٣: ١', 'ما بداية المزمور الثالث والعشرين؟', 'الرب راعيّ فلا يعوزني شيء', 'سبحوا الرب', 'طوبى للرجل', 'في البدء', 'easy', 'المزامير'],
+      ['أمثال ٩: ١٠', 'ما هي رأس الحكمة؟', 'مخافة الرب', 'كثرة المال', 'قوة الجسد', 'طول العمر', 'easy', 'الحكمة'],
+      ['متى ٢: ١', 'في أي مدينة وُلد السيد المسيح؟', 'بيت لحم', 'الناصرة', 'كفرناحوم', 'أريحا', 'easy', 'الأناجيل'],
+      ['متى ٢: ١١', 'ما هدايا المجوس الثلاث للطفل يسوع؟', 'ذهب ولبان ومُرّ', 'قمح وزيت وخمر', 'فضة وحرير', 'عسل وبخور', 'easy', 'الأناجيل'],
+      ['متى ٤: ٢', 'كم يوماً صام السيد المسيح في البرية؟', '٤٠ يوماً', '٢٠ يوماً', '٧ أيام', '٥٠ يوماً', 'easy', 'الأناجيل'],
+      ['متى ٥: ١', 'أين ألقى السيد المسيح موعظة التطويبات؟', 'على الجبل', 'في الهيكل', 'في السفينة', 'في بيت سمعان', 'easy', 'الأناجيل'],
+      ['متى ١٤: ١٧', 'بكم رغيف وسمكة أشبع المسيح ٥ آلاف رجل؟', '٥ أرغفة وسمكتان', '٧ أرغفة و٣ سمكات', '١٢ رغيفاً', 'رغيف واحد', 'easy', 'الأناجيل'],
+      ['متى ٢٦: ١٥', 'بكم من الفضة أسلم يهوذا معلمه؟', '٣٠ من الفضة', '١٠ من الفضة', '٥٠ ديناراً', '١٠٠ شاقل', 'medium', 'الأناجيل'],
+      ['مرقس ١٦: ١٥', 'ما الوصية العظمى للتلاميذ قبل الصعود؟', 'اذهبوا إلى العالم أجمع واكرزوا بالإنجيل', 'ابقوا صامتين', 'ابنوا أسواراً', 'لا تبرحوا الجليل', 'easy', 'الأناجيل'],
+      ['لوقا ١: ٢٦', 'من الملاك الذي بشّر العذراء مريم؟', 'الملاك جبرائيل', 'الملاك ميخائيل', 'الملاك رافائيل', 'إشعياء', 'easy', 'الأناجيل'],
+      ['لوقا ١٠: ٣٣', 'من الذي أنقذ الجريح في المثل المشهور؟', 'السامري الصالح', 'الكاهن', 'اللاوي', 'القاضي', 'easy', 'الأناجيل'],
+      ['لوقا ١٩: ٤', 'ماذا تسلّق زكا العشار ليرى يسوع؟', 'شجرة جميز', 'شجرة زيتون', 'سطح بيت', 'سور المدينة', 'easy', 'الأناجيل'],
+      ['يوحنا ٢: ١١', 'ما أول معجزة صنعها السيد المسيح؟', 'تحويل الماء إلى خمر في قانا الجليل', 'المشي على الماء', 'إقامة لعازر', 'شفاء الأعمى', 'easy', 'الأناجيل'],
+      ['يوحنا ٣: ١٦', 'لأنه هكذا أحب الله العالم حتى بذل...؟', 'ابنه الوحيد', 'كنزه', 'أرضه', 'ملاكه', 'easy', 'الأناجيل'],
+      ['يوحنا ١١: ٤٣', 'من الذي أقامه يسوع بعد ٤ أيام في القبر؟', 'لعازر', 'نيقوديموس', 'بارتيماوس', 'بطرس', 'easy', 'الأناجيل'],
+      ['أعمال ١: ١', 'من كتب سفر أعمال الرسل؟', 'القديس لوقا', 'القديس مرقس', 'القديس متى', 'القديس يوحنا', 'medium', 'أعمال الرسل'],
+      ['أعمال ٢: ٤', 'في أي يوم حلّ الروح القدس على التلاميذ؟', 'يوم الخمسين (العنصرة)', 'عيد المظال', 'عيد التجديد', 'سبت الفصح', 'medium', 'أعمال الرسل'],
+      ['أعمال ٧: ٥٩', 'من هو أول شهيد مسيحي؟', 'اسطفانوس الشماس', 'فيلبس', 'تيموثاوس', 'برنابا', 'medium', 'أعمال الرسل'],
+      ['أعمال ٩: ٣', 'على أي طريق ظهر الرب لشاول الطرسوسي؟', 'طريق دمشق', 'طريق أريحا', 'طريق غزة', 'طريق أنطاكية', 'medium', 'أعمال الرسل'],
+      ['١ كورنثوس ١٣: ١٣', 'ما أعظم الفضائل الثلاث (الإيمان والرجاء و...)؟', 'المحبة', 'الصبر', 'القوة', 'العلم', 'easy', 'الرسائل'],
+      ['غلاطية ٥: ٢٢', 'ما أول ثمرة في قائمة ثمار الروح القدس؟', 'المحبة', 'القوة', 'الشجاعة', 'الذكاء', 'medium', 'الرسائل'],
+      ['أفسس ٦: ١١', 'بماذا نتسلح ضد حيل إبليس؟', 'بسلاح الله الكامل', 'بدرع حديدي', 'بسيوف الأرض', 'بأسوار حجرية', 'medium', 'الرسائل'],
+      ['يعقوب ٢: ١٧', 'الإيمان بدون أعمال ماذا يكون؟', 'ميتاً في ذاته', 'كاملاً', 'أقوى', 'سريعاً', 'easy', 'الرسائل'],
+      ['رؤيا ١: ٨', 'ما اللقب الإلهي في أول سفر الرؤيا؟', 'الألف والياء، البداية والنهاية', 'القمر والنجوم', 'النهر الجاري', 'ملك الشرق فقط', 'medium', 'الرؤيا']
+    ];
+
+    function buildQuestionBank() {
+      const bank = [];
+      const lessonSeeds = [
+        ['l1', 'في أي مدينة وُلد السيد المسيح بحسب البشارة؟', ['الناصرة', 'بيت لحم', 'أورشليم', 'كفرناحوم'], 1, 'easy', 'متى ٢: ١', 'الميلاد'],
+        ['l2', 'ما الهدايا الثلاث التي قدمها المجوس؟', ['ذهب وفضة', 'ذهب ولبان ومُرّ', 'قمح وزيت', 'عسل وبخور'], 1, 'easy', 'متى ٢: ١١', 'الميلاد'],
+        ['l3', 'من بشّر العذراء مريم بميلاد المخلص؟', ['الملاك ميخائيل', 'الملاك جبرائيل', 'إشعياء', 'زكريا'], 1, 'easy', 'لوقا ١: ٢٦', 'الميلاد'],
+        ['l4', 'ما معنى اسم عمانوئيل؟', ['الله معنا', 'نور الصباح', 'ملك السلام', 'ابن داود'], 0, 'medium', 'متى ١: ٢٣', 'الميلاد'],
+        ['l5', 'ما أول فضيلة يدعونا إليها درس المحبة والخدمة؟', ['البذل والعطاء بفرح', 'التفاخر', 'الانعزال', 'التأجيل'], 0, 'easy', '١ يوحنا ٣: ١٨', 'المحبة والخدمة']
+      ];
+      lessonSeeds.forEach((s) => bank.push({ id: s[0], question: s[1], options: s[2], correctIndex: s[3], difficulty: s[4], category: 'درس الاجتماع', target: 'LESSON', reference: s[5], lessonTopic: s[6] }));
+
+      let wcCount = 0;
+      const prefixes = [
+        { p: '', d: null },
+        { p: 'بحسب الشاهد الكتابي — ', d: 'medium' },
+        { p: 'سؤال مسابقة الكنيسة: ', d: 'easy' },
+        { p: 'تحدي الأبطال: ', d: 'hard' },
+        { p: 'تأكيد المعرفة الكتابية: ', d: 'medium' },
+        { p: 'مراجعة العهدين: ', d: 'hard' }
+      ];
+      BASE_FACTS.forEach((f, fi) => {
+        prefixes.forEach((pr, pi) => {
+          const opts = shuffleSeeded([f[2], f[3], f[4], f[5]], fi * 17 + pi + 3);
+          const isWc = wcCount < 50 && (pi % 2 === 0);
+          if (isWc) wcCount++;
+          bank.push({
+            id: `q_${fi}_${pi}`,
+            question: `${pr.p}${f[1]} (${f[0]})`,
+            options: opts,
+            correctIndex: Math.max(0, opts.indexOf(f[2])),
+            difficulty: pr.d || f[6],
+            category: f[7],
+            target: isWc ? 'WORLDCUP' : 'DAILY_150',
+            reference: f[0]
+          });
+        });
+      });
+      return bank;
+    }
+
+    function getTodayKey() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+
+    function esc(s) {
+      return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+
+    function hashStr(str) {
+      let h = 2166136261;
+      for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
+      return h >>> 0;
+    }
+
+    function shuffleSeeded(arr, seed) {
+      const a = [...arr];
+      let s = (typeof seed === 'number' ? seed : hashStr(String(seed))) || 1;
+      for (let i = a.length - 1; i > 0; i--) {
+        s = (s * 1664525 + 1013904223) >>> 0;
+        const j = s % (i + 1);
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function normalizeQuestionFingerprint(text) {
+      return String(text || '').toLowerCase().replace(/[\u064B-\u065F\u0670]/g, '').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+    }
+    function isQuestionAskedInLast3Months(qText, todayKey) {
+      try {
+        const hist = JSON.parse(localStorage.getItem(HISTORY_90D_KEY) || '{}');
+        const last = hist[normalizeQuestionFingerprint(qText)];
+        if (!last) return false;
+        const diff = (new Date(todayKey).getTime() - new Date(last).getTime()) / 86400000;
+        return diff >= 0 && diff < 90;
+      } catch { return false; }
+    }
+    function markQuestionAsked(qText, todayKey) {
+      const hist = JSON.parse(localStorage.getItem(HISTORY_90D_KEY) || '{}');
+      hist[normalizeQuestionFingerprint(qText)] = todayKey;
+      localStorage.setItem(HISTORY_90D_KEY, JSON.stringify(hist));
+    }
+
+    async function sha256Hex(txt) {
+      const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(txt));
+      return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, '0')).join('');
+    }
+
+    function defaultState() {
+      return {
+        members: [
+          { id: 'm1', name: 'كيرلس هاني سمير', phone: '01201112233', stage: 'ثانوي', points: 185, attendanceDays: [getTodayKey()], quizStats: { solved: 18, correct: 15, wrong: 3, lastScore: 83 }, solvedLog: [] },
+          { id: 'm2', name: 'مريم جرجس نبيل', phone: '01204445566', stage: 'جامعة', points: 210, attendanceDays: [getTodayKey()], quizStats: { solved: 22, correct: 20, wrong: 2, lastScore: 91 }, solvedLog: [] },
+          { id: 'm3', name: 'بيشوي عماد فوزي', phone: '01207778899', stage: 'إعدادي', points: 145, attendanceDays: [], quizStats: { solved: 12, correct: 9, wrong: 3, lastScore: 75 }, solvedLog: [] },
+          { id: 'm4', name: 'دميانة مينا عادل', phone: '01209991122', stage: 'خريجين', points: 240, attendanceDays: [getTodayKey()], quizStats: { solved: 25, correct: 23, wrong: 2, lastScore: 92 }, solvedLog: [] }
+        ],
+        slides: [
+          { id: 's1', title: 'ترحيب الكنيسة الرسولية الأولى بالعزية', verseRef: 'مزمور ١٣٣: ١', body: 'هوذا ما أحسن وما أجمل أن يسكن الإخوة معاً! هدفنا النمو في الكلمة والشركة والخدمة العملية.', author: 'خدام الخدمة', imageColor: 'from-emerald-900 to-slate-900' },
+          { id: 's2', title: 'قوة الصلاة والشركة اليومية', verseRef: 'فيلبي ٤: ٦', body: 'بالصلاة والدعاء مع الشكر نطرح همومنا أمام الرب ونمتلئ بسلامه الذي يفوق كل عقل.', author: 'اجتماع الشباب', imageColor: 'from-amber-800 to-slate-900' }
+        ],
+        customQuestions: [],
+        announcementText: '',
+        dailyVerse: '',
+        activeLesson: 'الميلاد',
+        lessonQuizOpen: true,
+        wcOpen: true,
+        quizTimeLimitSec: 25,
+        excludedQuizMemberIds: [],
+        servantQrToken: 'AZEYA-SERVANT-' + Math.random().toString(36).slice(2, 8).toUpperCase(),
+        adminPassHash: '',
+        whatsappLink: 'https://chat.whatsapp.com/',
+        pinnedChatQuestion: 'ما أكثر آية شجعتك في خلوة هذا الأسبوع؟',
+        chatMessages: [
+          { id: 'c1', sender: 'خادم الاجتماع', text: 'سلام ونعمة لشباب الكنيسة الرسولية الأولى بالعزية! شاركونا هنا.', time: '09:00', reactions: { like: 4, pray: 5, amen: 8 } }
+        ],
+        prayerRequests: [],
+        caseNumber: 1,
+        caseAttempts: {},
+        caseVotes: [],
+        caseVaultOpen: false,
+        supabaseUrl: '',
+        supabaseAnonKey: ''
+      };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? { ...defaultState(), ...JSON.parse(raw) } : defaultState();
+      } catch { return defaultState(); }
+    }
+
+    let state = loadState();
+    let activeTab = 'register';
+    let adminUnlocked = false;
+    let adminSubTab = 'qr';
+    let inspectMemberId = null;
+    let confirmDeleteId = null;
+    let editMemberId = null;
+    let memberQrScanner = null;
+    let adminQrScanner = null;
+    let slideIndex = 0;
+    let slideTimer = null;
+    let wcPage = 0;
+    let q150 = { cursor: 0, sec: state.quizTimeLimitSec, timerOn: true, selected: null, elim: [], timer: null, mistakes: [], showMistakes: false };
+    let lessonQ = { cursor: 0, sec: state.quizTimeLimitSec, selected: null, timer: null, topic: state.activeLesson };
+
+    function getQueue() {
+      try { return JSON.parse(localStorage.getItem(QUEUE_KEY) || '[]'); } catch { return []; }
+    }
+
+    function enqueueSupabaseOp(table, payload) {
+      const q = getQueue();
+      q.push({ id: 'op_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6), table, payload, at: new Date().toISOString() });
+      localStorage.setItem(QUEUE_KEY, JSON.stringify(q));
+    }
+
+    function saveState(syncTable, syncPayload) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      if (syncTable && syncPayload) enqueueSupabaseOp(syncTable, syncPayload);
+      updateSyncBar();
+      if (navigator.onLine && state.supabaseUrl && state.supabaseAnonKey && syncTable) {
+        syncOfflineQueueNow(true);
+      }
+    }
+
+    function getActiveMember() {
+      const id = localStorage.getItem(ACTIVE_MEMBER_KEY);
+      return state.members.find((m) => m.id === id) || null;
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toastBox');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(el._t);
+      el._t = setTimeout(() => el.classList.add('hidden'), 3200);
+    }
+
+    function getAllQuestions() { return [...state.customQuestions, ...buildQuestionBank()]; }
+
+    // ==================== 2. شريط الحالة ومزامنة Supabase REST ====================
+    function updateSyncBar() {
+      const online = navigator.onLine;
+      document.getElementById('netStatusBadge').textContent = online ? '🟢 متصل' : '🟡 وضع أوف لاين';
+      document.getElementById('todayDateLabel').textContent = '📅 ' + getTodayKey();
+      document.getElementById('lastSyncLabel').textContent = 'آخر تحديث: ' + new Date().toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' });
+      document.getElementById('queueCountBadge').textContent = `طابور: ${getQueue().length}`;
+
+      const ann = document.getElementById('churchAnnouncementBar');
+      if (state.announcementText.trim()) {
+        ann.textContent = '📢 ' + state.announcementText.trim();
+        ann.classList.remove('hidden');
+      } else { ann.classList.add('hidden'); }
+
+      const vIdx = hashStr(getTodayKey()) % DAILY_VERSES.length;
+      document.getElementById('dailyVerseText').textContent = state.dailyVerse.trim() || DAILY_VERSES[vIdx];
+    }
+
+    async function syncOfflineQueueNow(silent) {
+      const queue = getQueue();
+      if (!navigator.onLine) {
+        if (!silent) showToast('أنت في وضع أوف لاين. تم حفظ العمليات في الطابور وستُرسل عند عودة الإنترنت.');
+        return;
+      }
+      if (!state.supabaseUrl || !state.supabaseAnonKey) {
+        localStorage.setItem(QUEUE_KEY, '[]');
+        updateSyncBar();
+        if (!silent) showToast(`تمت المزامنة المحلية (${queue.length} عملية). أضف رابط Supabase من لوحة الخادم للمزامنة السحابية.`);
+        return;
       }
 
-      function setAuthFlowTestCookie() {
-        // Set the cookie's TTL to 1 minute. This is a short lived cookie because it is only used
-        // when the user does not have an auth token or their auth token needs to be reset.
-        // Making this cookie too long-lived allows the user to get into a state where they can't
-        // mint a new auth token.
-        document.cookie = `${AUTH_FLOW_TEST_COOKIE_NAME}=${COOKIE_VALUE}; Path=/; Secure; SameSite=None; Domain=${window.location.hostname}; Partitioned; Max-Age=60;`;
-      }
+      const baseUrl = state.supabaseUrl.replace(/\/$/, '');
+      const headers = {
+        'Content-Type': 'application/json',
+        apikey: state.supabaseAnonKey,
+        Authorization: 'Bearer ' + state.supabaseAnonKey,
+        Prefer: 'resolution=merge-duplicates,return=minimal'
+      };
 
-      /**
-       * Returns true if the test cookie is set, false otherwise.
-       */
-      function authFlowTestCookieIsSet() {
-        return getCookie(AUTH_FLOW_TEST_COOKIE_NAME) === COOKIE_VALUE;
-      }
-
-      /**
-       * Returns the return_url query param as a URL if it has the same scheme and origin as this
-       * page, or null otherwise. The auth script only sends users here with a return url on the
-       * applet's own origin, so any other url (another site, or a scheme such as javascript:,
-       * data: or blob:) is rejected.
-       */
-      function getSameOriginReturnUrl() {
-        const returnUrlStr = new URLSearchParams(window.location.search).get('return_url');
-        if (!returnUrlStr) {
-          return null;
-        }
-        let returnUrl;
+      const remaining = [];
+      for (const item of queue) {
         try {
-          returnUrl = new URL(returnUrlStr);
-        } catch (err) {
-          return null;
-        }
-        if (
-          returnUrl.protocol !== window.location.protocol ||
-          returnUrl.origin !== window.location.origin
-        ) {
-          return null;
-        }
-        return returnUrl;
-      }
-
-      /**
-       * Redirects to the return url. If autoClose is true, then the return url will be opened in a
-       * new window, and it will be closed automatically when the page loads.
-       * Options:
-       *   storageAccessGranted: if true, appends __storage_access_granted=1 to
-       *   the return url so the Lua auth script can set the test cookie
-       *   server-side (needed for Safari/iOS where document.cookie is blocked).
-       */
-      async function redirectToReturnUrl(autoClose, storageAccessGranted = false) {
-        const returnUrl = getSameOriginReturnUrl();
-        if (!returnUrl) {
-          console.error('Return URL blocked: it must be on the same origin as this page');
-          return;
-        }
-
-        if (storageAccessGranted) {
-          returnUrl.searchParams.set('__storage_access_granted', '1');
-        }
-
-        if (autoClose) {
-          returnUrl.searchParams.set('__auto_close', '1');
-          const url = new URL(window.location.href);
-          url.searchParams.set('return_url', returnUrl.toString());
-          // Land on the cookie check page first, so the user can interact with it before proceeding
-          // to the return url where cookies can be set.
-          window.open(url.toString(), '_blank');
-          const hasAccess = await document.hasStorageAccess();
-          document.querySelector('#stepOne').classList.add('hidden');
-          if (!hasAccess) {
-            document.querySelector('#stepThree').classList.remove('hidden');
-          } else {
-            window.location.reload();
+          if (['members', 'attendance', 'messages'].includes(item.table)) {
+            const res = await fetch(`${baseUrl}/rest/v1/${item.table}`, { method: 'POST', headers, body: JSON.stringify(item.payload) });
+            if (!res.ok) remaining.push(item);
           }
-        } else {
-          window.location.href = returnUrl.toString();
-        }
+        } catch { remaining.push(item); }
       }
+      localStorage.setItem(QUEUE_KEY, JSON.stringify(remaining));
 
-      /**
-       * Grants the browser permission to set cookies. If successful, then it redirects to the
-       * return url.
-       */
-      async function grantStorageAccess() {
-        try {
-          await document.requestStorageAccess();
-          // Recent Safari/iOS versions block document.cookie entirely in
-          // cross-site iframes, even after requestStorageAccess(). Only
-          // server-side Set-Cookie headers work. Signal to the Lua auth script
-          // via query param so it can set the test cookie server-side.
-          redirectToReturnUrl(false, /* storageAccessGranted= */ true);
-        } catch (err) {
-          console.log('error after button click: ', err);
-        }
-      }
-
-      /**
-       * Verifies that the browser can set cookies. If it can, then it redirects to the return url.
-       * If it can't, then it shows the error UI.
-       */
-      function verifyCanSetCookies() {
-        setAuthFlowTestCookie();
-        if (authFlowTestCookieIsSet()) {
-          // Check if we are on the auto-close flow, and if so show the interact button.
-          const returnUrl = getSameOriginReturnUrl();
-          const autoClose = returnUrl !== null && returnUrl.searchParams.has('__auto_close');
-          if (autoClose) {
-            document.querySelector('#stepOne').classList.add('hidden');
-            document.querySelector('#stepTwo').classList.remove('hidden');
-          } else {
-            redirectToReturnUrl(false);
-            return;
+      try {
+        const mRes = await fetch(`${baseUrl}/rest/v1/members?select=*`, { headers });
+        if (mRes.ok) {
+          const remoteMembers = await mRes.json();
+          if (Array.isArray(remoteMembers)) {
+            remoteMembers.forEach((rm) => {
+              const local = state.members.find((m) => m.phone === rm.phone || m.id === rm.id);
+              if (!local && rm.name && rm.phone) {
+                state.members.push({ id: rm.id || 'm_' + Date.now(), name: rm.name, phone: rm.phone, stage: rm.stage || 'ثانوي', points: Number(rm.points) || 0, attendanceDays: Array.isArray(rm.attendance_days) ? rm.attendance_days : [], quizStats: { solved: 0, correct: 0, wrong: 0, lastScore: 0 }, solvedLog: [] });
+              }
+            });
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
           }
         }
-        // The cookie could not be set, so initiate the recovery flow.
-        document.querySelector('.logo').classList.add('hidden');
-        document.querySelector('.spinner').classList.add('hidden');
-        document.querySelector('#error-ui').classList.remove('hidden');
-      }
+      } catch {}
 
-      // Start the cookie verification process.
-      verifyCanSetCookies();
-    </script>
-  </body>
-</html>
+      updateSyncBar();
+      if (!silent) showToast(remaining.length === 0 ? 'تمت مزامنة الطابور مع Supabase بنجاح!' : `تعذر إرسال ${remaining.length} عملية وسيُعاد المحاولة تلقائياً.`);
+    }
+
+    function toggleTheme() {
+      const dark = document.documentElement.classList.toggle('dark');
+      localStorage.setItem(THEME_KEY, dark ? 'dark' : 'light');
+      document.getElementById('themeBtn').textContent = dark ? '☀️ نهاري' : '🌙 ليلي';
+    }
+
+    // ==================== 3. التنقل وإيقاف الكاميرات تلقائياً ====================
+    const TABS = [
+      ['register', 'العضوية وQR'], ['slides', 'الشرائح والعروض'], ['quiz100', '١٥٠ سؤال يومي'],
+      ['quiz', 'المسابقة المستقلة'], ['worldcup', 'كأس العالم'], ['casefile', 'القضايا التحقيقية'],
+      ['assistant', 'المساعد الذكي'], ['leaderboard', 'المتصدرين'], ['chat', 'الدردشة والصلاة'], ['admin', 'لوحة الخادم']
+    ];
+
+    function renderNav() {
+      document.getElementById('mainNav').innerHTML = TABS.map(([id, label]) =>
+        `<button onclick="switchTab('${id}')" class="rounded-lg px-3 py-1.5 text-xs font-bold whitespace-nowrap shrink-0 cursor-pointer ${activeTab === id ? 'bg-emerald-700 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300'}">${label}</button>`
+      ).join('');
+    }
+
+    function stopMemberScanServantCamera() {
+      if (memberQrScanner) { try { memberQrScanner.stop().catch(() => {}); } catch {} memberQrScanner = null; }
+    }
+    function stopAdminScanMemberCamera() {
+      if (adminQrScanner) { try { adminQrScanner.stop().catch(() => {}); } catch {} adminQrScanner = null; }
+    }
+
+    function switchTab(id) {
+      if (activeTab === 'register' && id !== 'register') stopMemberScanServantCamera();
+      if (activeTab === 'admin' && id !== 'admin') stopAdminScanMemberCamera();
+      clearInterval(q150.timer);
+      activeTab = id;
+      document.querySelectorAll('.tab-panel').forEach((el) => el.classList.add('hidden'));
+      document.getElementById('tab-' + id).classList.remove('hidden');
+      renderNav();
+      if (id === 'register') renderRegister();
+      else if (id === 'slides') renderSlides();
+      else if (id === 'quiz100') renderQuiz150();
+      else if (id === 'quiz') renderLessonQuiz();
+      else if (id === 'worldcup') renderWorldCup();
+      else if (id === 'casefile') renderCaseFile();
+      else if (id === 'assistant') renderAssistant();
+      else if (id === 'leaderboard') renderLeaderboard();
+      else if (id === 'chat') renderChat();
+      else if (id === 'admin') renderAdmin();
+    }
+
+    // ==================== 4. العضوية ومسح QR الفوري (#register) ====================
+    function renderRegister() {
+      const m = getActiveMember();
+      const today = getTodayKey();
+      const attended = m ? m.attendanceDays.includes(today) : false;
+      const memberUrl = m ? `${location.origin}${location.pathname}?scan_member=${encodeURIComponent(m.id)}` : '';
+      const badges = m ? [
+        m.attendanceDays.length >= 1 ? '🏅 مواظب' : '',
+        m.points >= 150 ? '🌟 نجم الخدمة' : '',
+        m.quizStats.solved >= 10 ? '📖 باحث كتابي' : ''
+      ].filter(Boolean) : [];
+
+      document.getElementById('tab-register').innerHTML = `
+        <div class="grid grid-cols-1 gap-6 lg:grid-cols-12">
+          <div class="rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900 lg:col-span-5 space-y-4">
+            <h2 class="font-display text-lg font-bold">تسجيل الدخول / عضو جديد (+10 نقاط)</h2>
+            <form onsubmit="handleMemberLogin(event)" class="space-y-3 text-xs">
+              <input id="regName" required placeholder="الاسم الثلاثي" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 dark:border-slate-700 dark:bg-slate-800" />
+              <input id="regPhone" required type="tel" placeholder="رقم الهاتف" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 dark:border-slate-700 dark:bg-slate-800" />
+              <select id="regStage" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 dark:border-slate-700 dark:bg-slate-800">
+                ${STAGES.map((s) => `<option value="${s}">${s}</option>`).join('')}
+              </select>
+              <button type="submit" class="w-full rounded-xl bg-emerald-700 py-2.5 font-bold text-white cursor-pointer">دخول / حفظ العضو</button>
+              <button type="button" onclick="quickGoogleSignIn()" class="w-full rounded-xl border border-slate-200 bg-white py-2 font-semibold hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 cursor-pointer">🔵 متابعة بحساب جوجل السريع</button>
+              <div id="googleQuickBox" class="hidden flex gap-1.5 pt-1">
+                <input id="googleQuickName" placeholder="الاسم في حساب جوجل..." class="flex-1 rounded-lg border px-2.5 py-1.5 dark:border-slate-700 dark:bg-slate-800" />
+                <button type="button" onclick="applyGoogleQuickFill()" class="rounded-lg bg-slate-900 px-3 py-1.5 text-white cursor-pointer">تعبئة</button>
+              </div>
+            </form>
+
+            ${m ? `
+              <div class="border-t border-slate-100 pt-4 dark:border-slate-800 space-y-2 text-xs">
+                <div class="flex justify-between font-bold text-sm"><span>${esc(m.name)} (${esc(m.stage)})</span><span class="text-emerald-700 dark:text-emerald-400 tabular-nums">${m.points} نقطة</span></div>
+                <div class="text-slate-500">أيام الحضور: ${m.attendanceDays.length} | اليوم: ${attended ? '✅ مسجل (+25)' : '⏳ لم يُسجل بعد'}</div>
+                <div class="flex flex-wrap gap-1.5">${badges.map((b) => `<span class="rounded bg-amber-100 px-2 py-0.5 font-semibold text-amber-900 dark:bg-amber-900/40 dark:text-amber-200">${b}</span>`).join('')}</div>
+              </div>
+            ` : '<p class="text-xs text-amber-700">سجل باسمك ورقم هاتفك لتفعيل بطاقتك.</p>'}
+          </div>
+
+          <div class="rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900 lg:col-span-7 space-y-4">
+            <h2 class="font-display text-lg font-bold">مسح QR الخادم لتسجيل الحضور الفوري (+25 نقطة يومياً)</h2>
+            <div class="flex flex-wrap gap-2 text-xs">
+              <button onclick="startMemberScanServantCamera()" class="rounded-xl bg-slate-900 px-4 py-2 font-semibold text-white dark:bg-emerald-700 cursor-pointer">📷 فتح الكاميرا للمسح</button>
+              <button onclick="stopMemberScanServantCamera()" class="rounded-xl border border-slate-200 px-4 py-2 font-semibold dark:border-slate-700 cursor-pointer">إيقاف الكاميرا</button>
+            </div>
+            <div id="memberQrReader" class="max-w-xs overflow-hidden rounded-xl"></div>
+            <div class="flex gap-2 text-xs">
+              <input id="servantQrPaste" placeholder="أو الصق كود/رابط الخادم هنا..." class="flex-1 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 dark:border-slate-700 dark:bg-slate-800" />
+              <button onclick="verifyServantToken(document.getElementById('servantQrPaste').value)" class="rounded-xl bg-emerald-700 px-4 py-2 font-bold text-white cursor-pointer">تأكيد الحضور</button>
+            </div>
+            ${m ? `
+              <div class="border-t border-slate-100 pt-4 dark:border-slate-800 flex flex-wrap items-center gap-4 text-xs">
+                <canvas id="memberQrCanvas" class="rounded-xl border border-slate-200 bg-white p-1"></canvas>
+                <div class="space-y-2">
+                  <div class="font-bold">كود QR الخاص بالمخدوم:</div>
+                  <div class="flex flex-wrap gap-2">
+                    <button onclick="downloadCanvasQr('memberQrCanvas', 'azeya-member-qr.png')" class="rounded-lg bg-slate-900 px-3 py-1.5 font-semibold text-white dark:bg-emerald-700 cursor-pointer">⬇️ تحميل PNG</button>
+                    <button onclick="navigator.clipboard.writeText('${esc(memberUrl)}');showToast('تم نسخ رابط QR الخاص بك')" class="rounded-lg border border-slate-200 px-3 py-1.5 font-semibold dark:border-slate-700 cursor-pointer">📋 نسخ الرابط</button>
+                  </div>
+                </div>
+              </div>
+            ` : ''}
+          </div>
+        </div>
+      `;
+      if (m && window.QRCode) {
+        const c = document.getElementById('memberQrCanvas');
+        if (c) QRCode.toCanvas(c, memberUrl, { width: 140, margin: 1 });
+      }
+    }
+
+    function handleMemberLogin(e) {
+      e.preventDefault();
+      const name = document.getElementById('regName').value.trim();
+      const phone = document.getElementById('regPhone').value.trim();
+      const stage = document.getElementById('regStage').value;
+      if (!name || !phone) return;
+      let m = state.members.find((x) => x.phone === phone);
+      if (m) { m.name = name; m.stage = stage; showToast(`مرحباً بعودتك يا ${m.name}!`); }
+      else {
+        m = { id: 'm_' + Date.now(), name, phone, stage, points: 10, attendanceDays: [], quizStats: { solved: 0, correct: 0, wrong: 0, lastScore: 0 }, solvedLog: [] };
+        state.members.push(m);
+        showToast(`تم تسجيل ${m.name} وإضافة +10 نقاط!`);
+      }
+      localStorage.setItem(ACTIVE_MEMBER_KEY, m.id);
+      saveState('members', { id: m.id, name: m.name, phone: m.phone, stage: m.stage, points: m.points, attendance_days: m.attendanceDays });
+      renderRegister();
+    }
+
+    function quickGoogleSignIn() {
+      const box = document.getElementById('googleQuickBox');
+      if (box) box.classList.toggle('hidden');
+    }
+    function applyGoogleQuickFill() {
+      const gName = document.getElementById('googleQuickName')?.value.trim();
+      if (!gName) return showToast('اكتب اسم حساب جوجل أو البريد أولاً.');
+      document.getElementById('regName').value = gName;
+      if (!document.getElementById('regPhone').value) {
+        document.getElementById('regPhone').value = '012' + Math.floor(10000000 + Math.random() * 89999999);
+      }
+      showToast('تم تعبئة بيانات جوجل، اضغط دخول / حفظ العضو.');
+    }
+
+    function verifyServantToken(raw) {
+      const m = getActiveMember();
+      if (!m) return showToast('سجل دخولك أولاً لتسجيل الحضور.');
+      let token = String(raw || '').trim();
+      if (token.includes('scan_servant=')) { try { token = new URL(token).searchParams.get('scan_servant') || token; } catch {} }
+      if (token !== state.servantQrToken) return showToast('كود QR الخادم غير صحيح!');
+      const today = getTodayKey();
+      if (m.attendanceDays.includes(today)) return showToast('تم تسجيل حضورك اليوم مسبقاً (مرة واحدة يومياً).');
+      m.attendanceDays.push(today);
+      m.points += 25;
+      saveState('attendance', { member_id: m.id, date_key: today, method: 'qr_servant' });
+      showToast('تم تسجيل حضورك وإضافة +25 نقطة! 🎉');
+      renderRegister();
+    }
+
+    function startMemberScanServantCamera() {
+      if (!window.Html5Qrcode) return showToast('مكتبة الكاميرا قيد التحميل.');
+      stopMemberScanServantCamera();
+      memberQrScanner = new Html5Qrcode('memberQrReader');
+      memberQrScanner.start({ facingMode: 'environment' }, { fps: 10, qrbox: 220 }, (txt) => { stopMemberScanServantCamera(); verifyServantToken(txt); }).catch(() => showToast('تعذر فتح الكاميرا.'));
+    }
+
+    function downloadCanvasQr(id, file) {
+      const c = document.getElementById(id);
+      if (!c) return;
+      const a = document.createElement('a'); a.href = c.toDataURL('image/png'); a.download = file; a.click();
+    }
+
+    // ==================== 5. الشرائح والعروض التقديمية (#slides) ====================
+    function renderSlides() {
+      const s = state.slides[slideIndex] || state.slides[0];
+      document.getElementById('tab-slides').innerHTML = `
+        <div class="grid grid-cols-1 gap-6 lg:grid-cols-12">
+          <div id="slideStageBox" class="rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900 lg:col-span-8 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 no-print">
+              <span class="text-xs font-bold text-emerald-700 dark:text-emerald-400">شريحة ${slideIndex + 1} من ${state.slides.length}</span>
+              <div class="flex flex-wrap gap-1.5 text-xs">
+                <button onclick="slidePrev()" class="rounded-lg border border-slate-200 px-3 py-1 font-semibold dark:border-slate-700 cursor-pointer">السابق</button>
+                <button onclick="slideNext()" class="rounded-lg border border-slate-200 px-3 py-1 font-semibold dark:border-slate-700 cursor-pointer">التالي</button>
+                <button onclick="toggleSlideAuto()" class="rounded-lg bg-emerald-700 px-3 py-1 font-semibold text-white cursor-pointer">${slideTimer ? 'إيقاف التلقائي' : 'تشغيل كل 4 ث'}</button>
+                <button onclick="document.getElementById('slideStageBox').requestFullscreen?.()" class="rounded-lg border border-slate-200 px-3 py-1 font-semibold dark:border-slate-700 cursor-pointer">ملء الشاشة</button>
+                <button onclick="window.print()" class="rounded-lg border border-slate-200 px-3 py-1 font-semibold dark:border-slate-700 cursor-pointer">طباعة ملخص</button>
+              </div>
+            </div>
+            ${s ? `<div class="rounded-xl bg-gradient-to-br ${s.imageColor || 'from-emerald-900 to-slate-900'} p-8 text-white space-y-3"><div class="text-xs text-emerald-300 font-semibold">${esc(s.verseRef)}</div><h3 class="font-display text-2xl font-extrabold">${esc(s.title)}</h3><p class="text-sm leading-relaxed text-slate-200">${esc(s.body)}</p><div class="text-[11px] text-slate-400">بقلم: ${esc(s.author)}</div></div>` : ''}
+            <div id="slidesGalleryGrid" class="grid grid-cols-2 gap-3 sm:grid-cols-3 pt-2">
+              ${state.slides.map((sl, i) => `<button onclick="slideIndex=${i};renderSlides()" class="rounded-xl border p-3 text-right text-xs ${i === slideIndex ? 'border-emerald-600 bg-emerald-50 dark:bg-emerald-950/40' : 'border-slate-200 dark:border-slate-800'} cursor-pointer"><div class="font-bold line-clamp-1">${esc(sl.title)}</div><div class="text-[10px] text-slate-500">${esc(sl.verseRef)}</div></button>`).join('')}
+            </div>
+          </div>
+          <div class="rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900 lg:col-span-4 space-y-3 no-print">
+            <h3 class="font-display text-base font-bold">إضافة شريحة جديدة</h3>
+            <form onsubmit="addNewSlide(event)" class="space-y-2.5 text-xs">
+              <input id="slTitle" required placeholder="عنوان الشريحة" class="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 dark:border-slate-700 dark:bg-slate-800" />
+              <input id="slVerse" placeholder="الشاهد الكتابي" class="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 dark:border-slate-700 dark:bg-slate-800" />
+              <textarea id="slBody" required rows="3" placeholder="نص الشريحة..." class="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 dark:border-slate-700 dark:bg-slate-800"></textarea>
+              <button type="button" onclick="generateDraftSlide()" class="w-full rounded-lg border border-emerald-600 py-1.5 font-bold text-emerald-700 dark:text-emerald-400 cursor-pointer">✨ توليد نص مبدئي</button>
+              <button type="submit" class="w-full rounded-lg bg-emerald-700 py-2 font-bold text-white cursor-pointer">حفظ في العرض والمعرض</button>
+            </form>
+          </div>
+        </div>
+      `;
+    }
+    function slidePrev() { slideIndex = (slideIndex - 1 + state.slides.length) % state.slides.length; renderSlides(); }
+    function slideNext() { slideIndex = (slideIndex + 1) % state.slides.length; renderSlides(); }
+    function toggleSlideAuto() {
+      if (slideTimer) { clearInterval(slideTimer); slideTimer = null; }
+      else slideTimer = setInterval(() => { if (activeTab === 'slides') slideNext(); }, 4000);
+      renderSlides();
+    }
+    function generateDraftSlide() {
+      const topic = document.getElementById('slTitle').value.trim() || 'محبة المسيح والخدمة';
+      document.getElementById('slTitle').value = topic;
+      document.getElementById('slVerse').value = '١ كورنثوس ١٦: ١٤';
+      document.getElementById('slBody').value = `لتكن كل أموركم في ${topic} بروح المحبة والاتضاع، فنخدم إخوتنا بفرح ونشهد لنور المسيح كل يوم.`;
+    }
+    function addNewSlide(e) {
+      e.preventDefault();
+      state.slides.unshift({ id: 's_' + Date.now(), title: document.getElementById('slTitle').value.trim(), verseRef: document.getElementById('slVerse').value.trim() || 'الكتاب المقدس', body: document.getElementById('slBody').value.trim(), author: getActiveMember()?.name || 'عضو الكنيسة', imageColor: 'from-slate-800 to-emerald-950' });
+      slideIndex = 0;
+      saveState();
+      renderSlides();
+    }
+
+    // ==================== 6. ١٥٠ سؤال يومي مختلف (#quiz100) ====================
+    function getDaily150Questions(mode) {
+      const today = getTodayKey();
+      const cacheKey = mode === 'WORLDCUP' ? `church_ai_wc_daily_150_${today}` : `church_ai_daily_150_${today}`;
+      try {
+        const cached = JSON.parse(localStorage.getItem(cacheKey) || 'null');
+        if (Array.isArray(cached) && cached.length === 150) return cached;
+      } catch {}
+      const pool = getAllQuestions().filter((q) => mode === 'WORLDCUP' ? q.target === 'WORLDCUP' || q.target === 'DAILY_150' : q.target !== 'LESSON');
+      const fresh = pool.filter((q) => !isQuestionAskedInLast3Months(q.question, today));
+      const base = shuffleSeeded(fresh.length >= 150 ? fresh : pool, today + '_' + mode);
+      const out = [];
+      for (let i = 0; i < 150 && base.length > 0; i++) {
+        const src = base[i % base.length];
+        out.push({ ...src, id: i < base.length ? src.id : `${src.id}_r${i}` });
+      }
+      localStorage.setItem(cacheKey, JSON.stringify(out));
+      return out;
+    }
+
+    function recordAnswer(delta, ok, q, chosenIdx, source) {
+      const m = getActiveMember();
+      if (!m) return;
+      m.points = Math.max(0, m.points + delta);
+      m.quizStats.solved += 1;
+      if (ok) m.quizStats.correct += 1; else m.quizStats.wrong += 1;
+      m.quizStats.lastScore = Math.round((m.quizStats.correct / Math.max(1, m.quizStats.solved)) * 100);
+      m.solvedLog = m.solvedLog || [];
+      m.solvedLog.unshift({ id: 'ans_' + Date.now(), questionText: q.question, chosenOption: chosenIdx >= 0 ? q.options[chosenIdx] : 'انتهى الوقت', correctOption: q.options[q.correctIndex], isCorrect: ok, source, answeredAt: new Date().toISOString() });
+      if (m.solvedLog.length > 300) m.solvedLog = m.solvedLog.slice(0, 300);
+      saveState('members', { id: m.id, name: m.name, phone: m.phone, stage: m.stage, points: m.points, attendance_days: m.attendanceDays });
+    }
+
+    function renderQuiz150() {
+      clearInterval(q150.timer);
+      const m = getActiveMember();
+      if (m && state.excludedQuizMemberIds.includes(m.id)) {
+        document.getElementById('tab-quiz100').innerHTML = `<div class="rounded-2xl border border-rose-200 bg-rose-50 p-6 text-center text-sm font-bold text-rose-800">تم استبعادك مؤقتاً من المسابقة بواسطة الخادم.</div>`;
+        return;
+      }
+      const list = getDaily150Questions('DAILY_150');
+      const q = list[q150.cursor];
+      if (!q) return;
+      if (q150.timerOn && q150.selected === null) {
+        q150.timer = setInterval(() => {
+          if (activeTab !== 'quiz100') return clearInterval(q150.timer);
+          q150.sec -= 1;
+          const el = document.getElementById('q150Timer');
+          if (el) el.textContent = q150.sec + ' ث';
+          if (q150.sec <= 0) { clearInterval(q150.timer); answerDaily150(-1); }
+        }, 1000);
+      }
+      const pts = q.difficulty === 'hard' ? 25 : q.difficulty === 'medium' ? 15 : 10;
+      document.getElementById('tab-quiz100').innerHTML = `
+        <div class="rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 class="font-display text-lg font-bold">مسابقة ١٥٠ سؤال يومي مختلف (سؤال ${q150.cursor + 1} / ١٥٠)</h2>
+            <div class="flex flex-wrap items-center gap-2 text-xs font-bold tabular-nums">
+              <span class="rounded bg-slate-100 px-2.5 py-1 dark:bg-slate-800">صعوبة: ${q.difficulty} (+${pts})</span>
+              <button onclick="q150.timerOn=!q150.timerOn;renderQuiz150()" class="rounded bg-amber-100 px-2.5 py-1 text-amber-900 dark:bg-amber-900/40 dark:text-amber-200 cursor-pointer">⏱️ <span id="q150Timer">${q150.timerOn ? q150.sec + ' ث' : 'مؤقت متوقف'}</span></button>
+              <button onclick="hint150()" ${q150.selected !== null ? 'disabled' : ''} class="rounded bg-slate-900 px-2.5 py-1 text-white dark:bg-emerald-700 cursor-pointer">تلميح (-2)</button>
+              <button onclick="next150()" class="rounded border border-slate-200 px-2.5 py-1 dark:border-slate-700 cursor-pointer">استبدال / التالي</button>
+              <button onclick="q150.cursor=0;q150.selected=null;q150.sec=${state.quizTimeLimitSec};renderQuiz150()" class="rounded border border-slate-200 px-2.5 py-1 dark:border-slate-700 cursor-pointer">إعادة</button>
+            </div>
+          </div>
+          <div class="text-base font-bold leading-relaxed">${esc(q.question)}</div>
+          <div class="grid grid-cols-1 gap-2 sm:grid-cols-2">
+            ${q.options.map((opt, idx) => {
+              const elim = q150.elim.includes(idx);
+              let cls = 'border-slate-200 bg-slate-50 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800';
+              if (q150.selected !== null) {
+                if (idx === q.correctIndex) cls = 'border-emerald-600 bg-emerald-50 text-emerald-900 dark:bg-emerald-950/60 dark:text-emerald-200';
+                else if (idx === q150.selected) cls = 'border-rose-600 bg-rose-50 text-rose-900 dark:bg-rose-950/60 dark:text-rose-200';
+              }
+              return `<button ${elim || q150.selected !== null ? 'disabled' : ''} onclick="answerDaily150(${idx})" class="rounded-xl border p-3 text-right text-xs font-semibold ${cls} ${elim ? 'opacity-30 line-through' : 'cursor-pointer'}">${esc(opt)}</button>`;
+            }).join('')}
+          </div>
+          ${q150.mistakes.length > 0 ? `<div class="border-t pt-3 dark:border-slate-800"><button onclick="q150.showMistakes=!q150.showMistakes;renderQuiz150()" class="text-xs font-bold text-rose-600 cursor-pointer">مراجعة الأخطاء (${q150.mistakes.length})</button>${q150.showMistakes ? `<div class="mt-2 space-y-1 text-xs">${q150.mistakes.map((ms) => `<div>• ${esc(ms.question)} ← <b class="text-emerald-700">${esc(ms.options[ms.correctIndex])}</b></div>`).join('')}</div>` : ''}</div>` : ''}
+        </div>
+      `;
+    }
+    function answerDaily150(idx) {
+      clearInterval(q150.timer);
+      const q = getDaily150Questions('DAILY_150')[q150.cursor];
+      q150.selected = idx;
+      markQuestionAsked(q.question, getTodayKey());
+      const ok = idx === q.correctIndex;
+      const pts = q.difficulty === 'hard' ? 25 : q.difficulty === 'medium' ? 15 : 10;
+      const bonus = (ok && q150.timerOn && q150.sec > 10 ? 5 : 0) + (q150.cursor === 149 ? 75 : 0);
+      if (!ok) q150.mistakes.push(q);
+      recordAnswer(ok ? pts + bonus : 0, ok, q, idx, 'DAILY_150');
+      renderQuiz150();
+    }
+    function hint150() {
+      const q = getDaily150Questions('DAILY_150')[q150.cursor];
+      q150.elim = [0, 1, 2, 3].filter((i) => i !== q.correctIndex).slice(0, 2);
+      const m = getActiveMember();
+      if (m) { m.points = Math.max(0, m.points - 2); saveState(); }
+      renderQuiz150();
+    }
+    function next150() { q150.cursor = (q150.cursor + 1) % 150; q150.selected = null; q150.elim = []; q150.sec = state.quizTimeLimitSec; renderQuiz150(); }
+
+    // ==================== 7. المسابقة المستقلة (#quiz) ====================
+    function renderLessonQuiz() {
+      if (!state.lessonQuizOpen) {
+        document.getElementById('tab-quiz').innerHTML = `<div class="rounded-2xl border border-rose-200 bg-white p-8 text-center dark:border-rose-900 dark:bg-slate-900"><div class="text-2xl">🔒</div><h2 class="font-display text-lg font-bold mt-2">المسابقة المستقلة مغلقة حالياً بواسطة الخادم</h2></div>`;
+        return;
+      }
+      const m = getActiveMember();
+      if (m && state.excludedQuizMemberIds.includes(m.id)) {
+        document.getElementById('tab-quiz').innerHTML = `<div class="rounded-2xl border border-rose-200 bg-rose-50 p-6 text-center text-sm font-bold text-rose-800">تم استبعادك من المسابقة بواسطة الخادم.</div>`;
+        return;
+      }
+      const topics = Array.from(new Set([state.activeLesson, ...getAllQuestions().filter((q) => q.target === 'LESSON' && q.lessonTopic).map((q) => q.lessonTopic)]));
+      if (!topics.includes(lessonQ.topic)) lessonQ.topic = state.activeLesson;
+      const qs = getAllQuestions().filter((q) => q.target === 'LESSON' && (!lessonQ.topic || q.lessonTopic === lessonQ.topic));
+      const pool = qs.length > 0 ? qs : getAllQuestions().filter((q) => q.target === 'LESSON');
+      const q = pool[lessonQ.cursor % pool.length];
+
+      document.getElementById('tab-quiz').innerHTML = `
+        <div class="grid grid-cols-1 gap-6 lg:grid-cols-12">
+          <div class="rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900 lg:col-span-7 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h2 class="font-display text-lg font-bold">مسابقة الدرس: ${esc(lessonQ.topic)} (الوقت: ${state.quizTimeLimitSec} ث)</h2>
+              <select onchange="lessonQ.topic=this.value;lessonQ.cursor=0;lessonQ.selected=null;renderLessonQuiz()" class="rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs dark:border-slate-700 dark:bg-slate-800">
+                ${topics.map((t) => `<option value="${esc(t)}" ${t === lessonQ.topic ? 'selected' : ''}>${esc(t)}</option>`).join('')}
+              </select>
+            </div>
+            ${q ? `
+              <div class="text-sm font-bold">${esc(q.question)}</div>
+              <div class="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                ${q.options.map((opt, idx) => {
+                  let cls = 'border-slate-200 bg-slate-50 dark:border-slate-700 dark:bg-slate-800';
+                  if (lessonQ.selected !== null) {
+                    if (idx === q.correctIndex) cls = 'border-emerald-600 bg-emerald-50 text-emerald-900 dark:bg-emerald-950/60 dark:text-emerald-200';
+                    else if (idx === lessonQ.selected) cls = 'border-rose-600 bg-rose-50 text-rose-900 dark:bg-rose-950/60 dark:text-rose-200';
+                  }
+                  return `<button ${lessonQ.selected !== null ? 'disabled' : ''} onclick="answerLesson(${idx})" class="rounded-xl border p-3 text-right text-xs font-semibold ${cls} cursor-pointer">${esc(opt)}</button>`;
+                }).join('')}
+              </div>
+              <button onclick="lessonQ.cursor++;lessonQ.selected=null;renderLessonQuiz()" class="rounded-lg bg-slate-900 px-4 py-2 text-xs font-semibold text-white dark:bg-emerald-700 cursor-pointer">السؤال التالي</button>
+            ` : ''}
+            <div class="border-t pt-4 dark:border-slate-800 space-y-2 text-xs">
+              <div class="font-bold">سؤال التأمل اليومي (+10 نقاط يومياً):</div>
+              <div class="flex gap-2">
+                <input id="reflInput" placeholder="اكتب جملة تطبيقية من درس اليوم..." class="flex-1 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 dark:border-slate-700 dark:bg-slate-800" />
+                <button onclick="submitReflection()" class="rounded-lg bg-emerald-700 px-4 py-2 font-bold text-white cursor-pointer">إرسال</button>
+              </div>
+            </div>
+          </div>
+          <div class="rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900 lg:col-span-5 space-y-3">
+            <h3 class="font-display text-base font-bold">متابعة حلول الأعضاء</h3>
+            <table class="w-full text-right text-xs tabular-nums">
+              <thead class="bg-slate-50 dark:bg-slate-800"><tr><th class="p-2">العضو</th><th class="p-2">محلول</th><th class="p-2">صح</th><th class="p-2">غلط</th></tr></thead>
+              <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+                ${state.members.map((mem) => `<tr><td class="p-2 font-semibold">${esc(mem.name)}</td><td class="p-2">${mem.quizStats.solved}</td><td class="p-2 text-emerald-700">${mem.quizStats.correct}</td><td class="p-2 text-rose-600">${mem.quizStats.wrong}</td></tr>`).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+    function answerLesson(idx) {
+      const qs = getAllQuestions().filter((q) => q.target === 'LESSON' && (!lessonQ.topic || q.lessonTopic === lessonQ.topic));
+      const pool = qs.length > 0 ? qs : getAllQuestions().filter((q) => q.target === 'LESSON');
+      const q = pool[lessonQ.cursor % pool.length];
+      lessonQ.selected = idx;
+      recordAnswer(idx === q.correctIndex ? 15 : 0, idx === q.correctIndex, q, idx, 'LESSON');
+      renderLessonQuiz();
+    }
+    function submitReflection() {
+      const m = getActiveMember();
+      if (!m) return showToast('سجل دخولك أولاً.');
+      if (!document.getElementById('reflInput').value.trim()) return;
+      const t = getTodayKey();
+      if (m.lastReflectionDate === t) return showToast('حصلت على نقاط التأمل اليوم بالفعل.');
+      m.lastReflectionDate = t; m.points += 10;
+      saveState('members', { id: m.id, name: m.name, phone: m.phone, stage: m.stage, points: m.points, attendance_days: m.attendanceDays });
+      showToast('تم حفظ تأملك وإضافة +10 نقاط!');
+    }
+
+    // ==================== 8. بطولة كأس العالم (#worldcup) ====================
+    function renderWorldCup() {
+      const teams = STAGES.map((st) => {
+        const ms = state.members.filter((m) => m.stage === st);
+        const pts = ms.reduce((acc, m) => acc + m.points + m.attendanceDays.length * 25, 0);
+        return { stage: st, score: pts, count: ms.length };
+      }).sort((a, b) => b.score - a.score);
+      const topScorer = [...state.members].sort((a, b) => b.points - a.points)[0];
+      const mostCommitted = [...state.members].sort((a, b) => b.attendanceDays.length - a.attendanceDays.length)[0];
+      const wc150 = getDaily150Questions('WORLDCUP');
+      const pageItems = wc150.slice(wcPage * 10, wcPage * 10 + 10);
+
+      document.getElementById('tab-worldcup').innerHTML = `
+        <div class="space-y-6">
+          ${!state.wcOpen ? `<div class="rounded-2xl border border-rose-200 bg-rose-50 p-4 text-center text-xs font-bold text-rose-800">🔒 بطولة كأس العالم مغلقة حالياً من لوحة الخادم</div>` : ''}
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            ${teams.map((t, i) => `<div class="rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900"><div class="text-xs text-slate-500 font-bold">#${i + 1} منتخب ${t.stage}</div><div class="mt-1 font-display text-2xl font-extrabold text-emerald-700 dark:text-emerald-400 tabular-nums">${t.score}</div><div class="text-[11px] text-slate-500">${t.count} أعضاء</div></div>`).join('')}
+          </div>
+          <div class="grid grid-cols-1 gap-4 md:grid-cols-3 text-xs">
+            <div class="rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900"><b>🏆 هداف البطولة:</b> ${esc(topScorer?.name || '-')} (${topScorer?.points || 0})</div>
+            <div class="rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900"><b>🛡️ الأكثر التزاماً:</b> ${esc(mostCommitted?.name || '-')} (${mostCommitted?.attendanceDays.length || 0} يوم)</div>
+            <div class="rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900"><b>⚔️ مواجهة اليوم:</b> ${teams[0].stage} × ${teams[1].stage}</div>
+          </div>
+          <div class="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900 flex flex-wrap items-center justify-between gap-3">
+            <div><h3 class="font-display text-base font-bold">⚽ ركلة الترجيح اليومية (+20 نقطة)</h3><p class="text-xs text-slate-500">محاولة واحدة يومياً للعضو المسجل.</p></div>
+            <button ${!state.wcOpen ? 'disabled' : ''} onclick="playPenaltyKick()" class="rounded-xl bg-emerald-700 px-4 py-2 text-xs font-bold text-white disabled:opacity-40 cursor-pointer">تسديد الركلة</button>
+          </div>
+          <div class="rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="font-display text-lg font-bold">بنك أسئلة الكأس (١٥٠ سؤالاً يومياً — ٥٠ أساسي + دفعات)</h3>
+              <div class="flex items-center gap-2 text-xs">
+                <button onclick="wcPage=Math.max(0,wcPage-1);renderWorldCup()" class="rounded border px-3 py-1 dark:border-slate-700 cursor-pointer">السابق</button>
+                <span class="tabular-nums font-bold">صفحة ${wcPage + 1} / 15</span>
+                <button onclick="wcPage=Math.min(14,wcPage+1);renderWorldCup()" class="rounded border px-3 py-1 dark:border-slate-700 cursor-pointer">التالي</button>
+              </div>
+            </div>
+            <div class="space-y-3">
+              ${pageItems.map((q, idx) => `<div class="rounded-xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-800 dark:bg-slate-800/40 space-y-2"><div class="text-xs font-bold">${wcPage * 10 + idx + 1}. ${esc(q.question)}</div><div class="grid grid-cols-1 gap-1.5 sm:grid-cols-2">${q.options.map((opt, oi) => `<button ${!state.wcOpen ? 'disabled' : ''} onclick="answerWc('${q.id}',${oi},this)" class="rounded-lg border border-slate-200 bg-white px-3 py-2 text-right text-xs dark:border-slate-700 dark:bg-slate-900 cursor-pointer">${esc(opt)}</button>`).join('')}</div></div>`).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+    function playPenaltyKick() {
+      const m = getActiveMember();
+      if (!m) return showToast('سجل دخولك أولاً.');
+      const t = getTodayKey();
+      if (m.lastPenaltyDate === t) return showToast('لعبت ركلة الترجيح اليوم بالفعل.');
+      m.lastPenaltyDate = t; m.points += 20;
+      saveState('members', { id: m.id, name: m.name, phone: m.phone, stage: m.stage, points: m.points, attendance_days: m.attendanceDays });
+      showToast('هدف رائع! +20 نقطة ⚽');
+      renderWorldCup();
+    }
+    function answerWc(qid, oi, btn) {
+      if (!state.wcOpen) return showToast('البطولة مغلقة.');
+      const q = getDaily150Questions('WORLDCUP').find((x) => x.id === qid);
+      if (!q) return;
+      const ok = oi === q.correctIndex;
+      markQuestionAsked(q.question, getTodayKey());
+      recordAnswer(ok ? 10 : 0, ok, q, oi, 'WORLDCUP');
+      btn.classList.add(ok ? 'bg-emerald-600' : 'bg-rose-600', 'text-white');
+      showToast(ok ? 'إجابة صحيحة! +10 نقاط' : `خطأ! الصحيح: ${q.options[q.correctIndex]}`);
+    }
+
+    // ==================== 9. القضايا التحقيقية (#casefile) ====================
+    function renderCaseFile() {
+      const suspects = [
+        { name: 'مسؤول الصوتيات', role: 'كان بقرب لوحة الكهرباء 8:10 م', avatar: '🎧' },
+        { name: 'منسق الكورال', role: 'نقل السماعات للقاعة الجانبية', avatar: '🎼' },
+        { name: 'حارس المبنى', role: 'تفقد المصابيح الخارجية', avatar: '🔦' }
+      ];
+      const puzzles = [
+        { d: 1, title: 'اليوم ١', q: 'ما التوقيت الدقيق لانقطاع البث؟' },
+        { d: 2, title: 'اليوم ٢', q: 'في أي قاعة كانت الأجهزة تُنقل؟' },
+        { d: 3, title: 'اليوم ٣', q: 'ما الفضيلة التي تمنع التسرع في الاتهام؟' }
+      ];
+      document.getElementById('tab-casefile').innerHTML = `
+        <div class="rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900 space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 class="font-display text-lg font-bold">🕵️ قضية #${state.caseNumber}: ليلة انقطاع السيرفر</h2>
+            <button onclick="state.caseNumber++;state.caseVaultOpen=false;saveState();renderCaseFile()" class="rounded-lg bg-slate-900 px-3 py-1.5 text-xs font-semibold text-white dark:bg-emerald-700 cursor-pointer">القضية التالية</button>
+          </div>
+          <div class="grid grid-cols-1 gap-3 sm:grid-cols-3">
+            ${suspects.map((s) => `<div class="rounded-xl border border-slate-200 bg-slate-50 p-4 text-center dark:border-slate-800 dark:bg-slate-800/50"><div class="text-3xl">${s.avatar}</div><div class="mt-2 text-xs font-bold">${s.name}</div><div class="text-[11px] text-slate-500">${s.role}</div></div>`).join('')}
+          </div>
+          <div class="grid grid-cols-1 gap-3 md:grid-cols-3 text-xs">
+            ${puzzles.map((p) => `<div class="rounded-xl border border-slate-200 p-3 dark:border-slate-800 space-y-2"><div class="font-bold">${p.title} (+10 نقاط)</div><div>${p.q}</div><div class="flex gap-1"><input id="cp_${p.d}" placeholder="الإجابة..." class="flex-1 rounded border px-2 py-1 dark:border-slate-700 dark:bg-slate-800" /><button onclick="solvePuzzle(${p.d})" class="rounded bg-emerald-700 px-2.5 py-1 text-white font-bold cursor-pointer">حل</button></div></div>`).join('')}
+          </div>
+          <div class="border-t pt-4 dark:border-slate-800 space-y-3 text-xs">
+            <div class="font-bold">التصويت على المشتبه به مع السبب:</div>
+            <div class="flex flex-wrap gap-2">
+              <select id="caseSuspect" class="rounded-lg border bg-slate-50 px-3 py-2 dark:border-slate-700 dark:bg-slate-800">${suspects.map((s) => `<option>${s.name}</option>`).join('')}</select>
+              <input id="caseReason" placeholder="اكتب السبب..." class="flex-1 rounded-lg border bg-slate-50 px-3 py-2 dark:border-slate-700 dark:bg-slate-800" />
+              <button onclick="voteCase()" class="rounded-lg bg-emerald-700 px-4 py-2 font-bold text-white cursor-pointer">تصويت</button>
+            </div>
+            ${state.caseVotes.slice(0, 4).map((v) => `<div class="rounded bg-slate-50 p-2 dark:bg-slate-800/40"><b>${esc(v.memberName)}</b> ← ${esc(v.suspect)}: ${esc(v.reason)}</div>`).join('')}
+            ${(state.caseVaultOpen || adminUnlocked) ? `<div class="rounded-xl bg-emerald-50 p-3 font-bold text-emerald-900 dark:bg-emerald-950/50 dark:text-emerald-200">🔓 خزنة الحل: انقطع البث بسبب سحب سلك التمديد دون قصد أثناء نقل سماعات الكورال في القاعة الجانبية.</div>` : `<div class="text-slate-500">🔒 خزنة الحل مخفية حتى يفتحها الخادم من لوحة الإدارة.</div>`}
+          </div>
+        </div>
+      `;
+    }
+    function solvePuzzle(d) {
+      const m = getActiveMember();
+      const k = `${state.caseNumber}_${d}_${m?.id || 'g'}`;
+      if (state.caseAttempts[k]) return showToast('أجبت على هذا اللغز من قبل.');
+      state.caseAttempts[k] = true;
+      if (m) m.points += 10;
+      saveState();
+      showToast('تم تسجيل الإجابة وإضافة +10 نقاط!');
+    }
+    function voteCase() {
+      const reason = document.getElementById('caseReason').value.trim();
+      if (!reason) return;
+      state.caseVotes.unshift({ memberName: getActiveMember()?.name || 'زائر', suspect: document.getElementById('caseSuspect').value, reason });
+      saveState();
+      renderCaseFile();
+    }
+
+    // ==================== 10. المساعد الذكي (#assistant) ====================
+    const aiChat = [{ role: 'bot', text: 'سلام ونعمة في الكنيسة الرسولية الأولى بالعزية! اختر سؤالاً سريعاً أو اكتب سؤالك.' }];
+    function renderAssistant() {
+      const quick = ['ما نظام النقاط؟', 'كيف أنظم وقت المذاكرة؟', 'آية تعزية وتشجيع', 'ملخص سفر أعمال الرسل'];
+      document.getElementById('tab-assistant').innerHTML = `
+        <div class="mx-auto max-w-3xl rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900 space-y-4">
+          <h2 class="font-display text-lg font-bold">🤖 المساعد الذكي</h2>
+          <div class="flex flex-wrap gap-1.5 text-xs">${quick.map((q) => `<button onclick="sendAiPrompt('${q}')" class="rounded-lg bg-slate-100 px-3 py-1 font-semibold hover:bg-slate-200 dark:bg-slate-800 cursor-pointer">${q}</button>`).join('')}</div>
+          <div class="max-h-72 space-y-2 overflow-y-auto rounded-xl bg-slate-50 p-4 dark:bg-slate-800/40 text-xs">
+            ${aiChat.map((x) => `<div class="rounded-lg p-2.5 ${x.role === 'user' ? 'bg-emerald-700 text-white mr-8' : 'bg-white dark:bg-slate-900 ml-8 border dark:border-slate-700'}">${esc(x.text)}</div>`).join('')}
+          </div>
+          <form onsubmit="event.preventDefault();sendAiPrompt(document.getElementById('aiInp').value)" class="flex gap-2">
+            <input id="aiInp" placeholder="اسأل في الكتاب المقدس أو الدراسة أو النقاط..." class="flex-1 rounded-xl border bg-slate-50 px-3 py-2 text-xs dark:border-slate-700 dark:bg-slate-800" />
+            <button class="rounded-xl bg-emerald-700 px-5 py-2 text-xs font-bold text-white cursor-pointer">إرسال</button>
+          </form>
+        </div>
+      `;
+    }
+    function sendAiPrompt(txt) {
+      const q = String(txt || '').trim();
+      if (!q) return;
+      aiChat.push({ role: 'user', text: q });
+      let rep = 'نصيحة عملية: خصص ١٥ دقيقة صباحاً لقراءة الإنجيل مع الصلاة، وقسّم يومك لفترات تركيز ٤٥ دقيقة.';
+      if (/نقاط|حضور|qr/i.test(q)) rep = 'نظام النقاط: حضور QR (+25 يومياً)، عضو جديد (+10)، ١٥٠ سؤال (+10/+15/+25 وإكمال +75)، التأمل (+10)، ركلة الجزاء (+20)، لغز القضية (+10).';
+      else if (/مذاكر|وقت|دراس/i.test(q)) rep = 'لتنظيم الوقت: اكتب ٣ مهام أساسية لليوم، استخدم قاعدة ٢٥ دقيقة تركيز و٥ دقائق راحة، وابدأ بالأصعب بعد الصلاة.';
+      else if (/تعزي|آية|خوف/i.test(q)) rep = 'آية للتشجيع: «لا تخف لأني معك، لا تتلفت لأني إلهك. قد أيدتك وأعنتك» (إشعياء ٤١: ١٠).';
+      else if (/أعمال|رسل/i.test(q)) rep = 'سفر أعمال الرسل كتبه لوقا ويروي حلول الروح القدس في العنصرة وانتشار الكنيسة من أورشليم إلى روما.';
+      aiChat.push({ role: 'bot', text: rep });
+      renderAssistant();
+    }
+
+    // ==================== 11. المتصدرين (#leaderboard) ====================
+    function renderLeaderboard() {
+      const sorted = [...state.members].sort((a, b) => b.points - a.points);
+      document.getElementById('tab-leaderboard').innerHTML = `
+        <div class="rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900 space-y-4">
+          <div class="flex items-center justify-between">
+            <h2 class="font-display text-lg font-bold">🏅 لوحة المتصدرين</h2>
+            <button onclick="syncOfflineQueueNow();renderLeaderboard()" class="rounded-lg border px-3 py-1.5 text-xs font-semibold dark:border-slate-700 cursor-pointer">🔄 تحديث ومزامنة</button>
+          </div>
+          <div class="space-y-2">${sorted.map((m, i) => `<div class="flex items-center justify-between rounded-xl border bg-slate-50 px-4 py-3 text-xs dark:border-slate-800 dark:bg-slate-800/40"><div class="flex items-center gap-3"><span class="font-display text-base font-extrabold text-emerald-700">#${i + 1}</span><div><div class="font-bold">${esc(m.name)}</div><div class="text-[11px] text-slate-500">${esc(m.stage)} · ${m.attendanceDays.length} يوم حضور</div></div></div><div class="font-display text-base font-extrabold tabular-nums text-emerald-700">${m.points} نقطة</div></div>`).join('')}</div>
+        </div>
+      `;
+    }
+
+    // ==================== 12. الدردشة وطلبات الصلاة (#chat) ====================
+    function renderChat() {
+      document.getElementById('tab-chat').innerHTML = `
+        <div class="grid grid-cols-1 gap-6 lg:grid-cols-12">
+          <div class="rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900 lg:col-span-7 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-emerald-50 p-3 text-xs font-bold text-emerald-900 dark:bg-emerald-950/50 dark:text-emerald-200">
+              <span>📌 سؤال اليوم: ${esc(state.pinnedChatQuestion)}</span>
+              <a href="${esc(state.whatsappLink)}" target="_blank" rel="noopener" class="rounded-lg bg-emerald-700 px-3 py-1 text-white">💬 مجموعة الواتساب</a>
+            </div>
+            <div class="max-h-72 space-y-2 overflow-y-auto">${state.chatMessages.map((c) => `<div class="rounded-xl border bg-slate-50 p-3 text-xs dark:border-slate-800 dark:bg-slate-800/40"><div class="flex justify-between font-bold"><span>${esc(c.sender)}</span><span class="text-slate-400">${esc(c.time)}</span></div><p class="mt-1">${esc(c.text)}</p><div class="mt-2 flex gap-2"><button onclick="reactMsg('${c.id}','like')" class="rounded bg-white px-2 py-0.5 dark:bg-slate-900 cursor-pointer">👍 ${c.reactions.like}</button><button onclick="reactMsg('${c.id}','pray')" class="rounded bg-white px-2 py-0.5 dark:bg-slate-900 cursor-pointer">🙏 ${c.reactions.pray}</button><button onclick="reactMsg('${c.id}','amen')" class="rounded bg-white px-2 py-0.5 dark:bg-slate-900 cursor-pointer">✝️ ${c.reactions.amen}</button></div></div>`).join('')}</div>
+            <form onsubmit="sendMsg(event)" class="flex gap-2"><input id="chatInp" required placeholder="اكتب رسالتك..." class="flex-1 rounded-xl border bg-slate-50 px-3 py-2 text-xs dark:border-slate-700 dark:bg-slate-800" /><button class="rounded-xl bg-emerald-700 px-4 py-2 text-xs font-bold text-white cursor-pointer">إرسال</button></form>
+          </div>
+          <div class="rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900 lg:col-span-5 space-y-3">
+            <h3 class="font-display text-base font-bold">🙏 صندوق طلبات الصلاة</h3>
+            <form onsubmit="sendPrayer(event)" class="space-y-3 text-xs">
+              <textarea id="prText" required rows="4" placeholder="اكتب طلب صلاتك..." class="w-full rounded-xl border bg-slate-50 p-3 dark:border-slate-700 dark:bg-slate-800"></textarea>
+              <label class="flex items-center gap-2 font-semibold"><input id="prAnon" type="checkbox" /> إرسال كمجهول</label>
+              <button class="w-full rounded-xl bg-slate-900 py-2.5 font-bold text-white dark:bg-emerald-700 cursor-pointer">إرسال الطلب</button>
+            </form>
+          </div>
+        </div>
+      `;
+    }
+    function reactMsg(id, k) { const c = state.chatMessages.find((x) => x.id === id); if (c) { c.reactions[k]++; saveState(); renderChat(); } }
+    function sendMsg(e) {
+      e.preventDefault();
+      const text = document.getElementById('chatInp').value.trim();
+      if (!text) return;
+      const msg = { id: 'c_' + Date.now(), sender: getActiveMember()?.name || 'عضو', text, time: new Date().toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' }), reactions: { like: 0, pray: 0, amen: 0 } };
+      state.chatMessages.push(msg);
+      saveState('messages', { id: msg.id, sender: msg.sender, text: msg.text, created_at: new Date().toISOString() });
+      renderChat();
+    }
+    function sendPrayer(e) {
+      e.preventDefault();
+      const text = document.getElementById('prText').value.trim();
+      const anon = document.getElementById('prAnon').checked;
+      state.prayerRequests.unshift({ id: 'pr_' + Date.now(), text, senderName: anon ? 'مجهول' : (getActiveMember()?.name || 'عضو') });
+      saveState('messages', { id: 'pr_' + Date.now(), sender: anon ? 'طلب صلاة مجهول' : (getActiveMember()?.name || 'عضو'), text: '[صلاة] ' + text, created_at: new Date().toISOString() });
+      showToast('تم إرسال طلب الصلاة بنجاح.');
+      renderChat();
+    }
+
+    // ==================== 13. لوحة الخادم (#admin) ====================
+    async function unlockAdmin(e) {
+      e.preventDefault();
+      const pass = document.getElementById('admPass').value.trim();
+      if ((await sha256Hex(pass)) === state.adminPassHash) { adminUnlocked = true; renderAdmin(); }
+      else showToast('كلمة السر غير صحيحة (الافتراضية 1234).');
+    }
+
+    function renderAdmin() {
+      const box = document.getElementById('tab-admin');
+      if (!adminUnlocked) {
+        box.innerHTML = `<div class="mx-auto max-w-md rounded-2xl border bg-white p-6 dark:border-slate-800 dark:bg-slate-900 space-y-4"><h2 class="font-display text-lg font-bold">🔐 لوحة الخادم</h2><p class="text-xs text-slate-500">كلمة السر الافتراضية 1234 ويمكن تغييرها من داخل اللوحة.</p><form onsubmit="unlockAdmin(event)" class="space-y-3"><input id="admPass" type="password" required placeholder="أدخل كلمة السر..." class="w-full rounded-xl border bg-slate-50 px-3 py-2 text-xs dark:border-slate-700 dark:bg-slate-800" /><button class="w-full rounded-xl bg-emerald-700 py-2.5 text-xs font-bold text-white cursor-pointer">فتح اللوحة</button></form></div>`;
+        return;
+      }
+      const servantUrl = `${location.origin}${location.pathname}?scan_servant=${encodeURIComponent(state.servantQrToken)}`;
+      const today = getTodayKey();
+      const presentToday = state.members.filter((m) => m.attendanceDays.includes(today)).length;
+
+      box.innerHTML = `
+        <div class="space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 rounded-2xl border bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
+            <div class="flex flex-wrap gap-1.5 text-xs font-bold">
+              ${[['qr','QR والإعلانات'],['members','الأعضاء والحضور'],['quiz','المسابقات والكأس'],['reports','التقرير والتصدير وSupabase']].map(([k,l]) => `<button onclick="adminSubTab='${k}';renderAdmin()" class="rounded-lg px-3 py-1.5 cursor-pointer ${adminSubTab===k?'bg-emerald-700 text-white':'bg-slate-100 dark:bg-slate-800'}">${l}</button>`).join('')}
+            </div>
+            <button onclick="adminUnlocked=false;renderAdmin()" class="rounded-lg bg-rose-600 px-3 py-1.5 text-xs font-bold text-white cursor-pointer">قفل اللوحة</button>
+          </div>
+
+          ${adminSubTab === 'qr' ? `
+            <div class="grid grid-cols-1 gap-6 lg:grid-cols-2">
+              <div class="rounded-2xl border bg-white p-6 dark:border-slate-800 dark:bg-slate-900 space-y-3 text-xs">
+                <h3 class="font-display text-base font-bold">QR الخادم وكاميرا مسح المخدوم</h3>
+                <canvas id="servantQrCanvas" class="rounded-xl border bg-white p-1"></canvas>
+                <div class="flex gap-2">
+                  <button onclick="startAdminScanMemberCamera()" class="rounded-lg bg-emerald-700 px-3 py-1.5 font-bold text-white cursor-pointer">📷 مسح QR مخدوم</button>
+                  <button onclick="stopAdminScanMemberCamera()" class="rounded-lg border px-3 py-1.5 dark:border-slate-700 cursor-pointer">إيقاف</button>
+                  <button onclick="state.servantQrToken='AZEYA-'+Math.random().toString(36).slice(2,7).toUpperCase();saveState();renderAdmin()" class="rounded-lg bg-slate-900 px-3 py-1.5 text-white cursor-pointer">تجديد</button>
+                </div>
+                <div id="adminQrReader" class="max-w-xs overflow-hidden rounded-xl"></div>
+              </div>
+              <div class="rounded-2xl border bg-white p-6 dark:border-slate-800 dark:bg-slate-900 space-y-3 text-xs">
+                <h3 class="font-display text-base font-bold">الإعلانات وآية اليوم وخزنة القضية</h3>
+                <input id="admAnn" value="${esc(state.announcementText)}" placeholder="نص إعلان الكنيسة..." class="w-full rounded-lg border bg-slate-50 px-3 py-2 dark:border-slate-700 dark:bg-slate-800" />
+                <input id="admVer" value="${esc(state.dailyVerse)}" placeholder="آية يوم مخصصة..." class="w-full rounded-lg border bg-slate-50 px-3 py-2 dark:border-slate-700 dark:bg-slate-800" />
+                <div class="flex flex-wrap gap-2">
+                  <button onclick="state.announcementText=document.getElementById('admAnn').value;state.dailyVerse=document.getElementById('admVer').value;saveState();updateSyncBar();showToast('تم الحفظ')" class="rounded-lg bg-emerald-700 px-4 py-2 font-bold text-white cursor-pointer">حفظ الإعلان والآية</button>
+                  <button onclick="state.caseVaultOpen=!state.caseVaultOpen;saveState();showToast('تم تحديث خزنة القضية')" class="rounded-lg bg-amber-500 px-4 py-2 font-bold text-slate-950 cursor-pointer">${state.caseVaultOpen ? 'إغلاق خزنة القضية' : 'فتح خزنة القضية'}</button>
+                </div>
+              </div>
+            </div>
+          ` : ''}
+
+          ${adminSubTab === 'members' ? `
+            <div class="rounded-2xl border bg-white p-6 dark:border-slate-800 dark:bg-slate-900 overflow-x-auto text-xs space-y-3">
+              <div class="font-bold">إدارة الأعضاء (حضور اليوم: ${presentToday} / ${state.members.length})</div>
+              <table class="w-full text-right tabular-nums">
+                <thead class="bg-slate-50 dark:bg-slate-800"><tr><th class="p-2">الاسم</th><th class="p-2">المرحلة</th><th class="p-2">النقاط</th><th class="p-2">الحضور</th><th class="p-2">تعديل/حذف</th></tr></thead>
+                <tbody class="divide-y dark:divide-slate-800">
+                  ${state.members.map((m) => {
+                    const p = m.attendanceDays.includes(today);
+                    if (editMemberId === m.id) {
+                      return `<tr><td class="p-2"><input id="edName_${m.id}" value="${esc(m.name)}" class="w-full rounded border px-2 py-1 dark:border-slate-700 dark:bg-slate-800" /></td><td class="p-2">${esc(m.stage)}</td><td class="p-2"><input id="edPts_${m.id}" type="number" value="${m.points}" class="w-20 rounded border px-2 py-1 dark:border-slate-700 dark:bg-slate-800" /></td><td class="p-2">-</td><td class="p-2 flex gap-2"><button onclick="saveInlineMemberEdit('${m.id}')" class="rounded bg-emerald-700 px-2 py-1 text-white font-bold cursor-pointer">حفظ</button><button onclick="editMemberId=null;renderAdmin()" class="text-slate-500 cursor-pointer">إلغاء</button></td></tr>`;
+                    }
+                    return `<tr><td class="p-2 font-bold">${esc(m.name)}</td><td class="p-2">${esc(m.stage)}</td><td class="p-2">${m.points}</td><td class="p-2"><button onclick="toggleAtt('${m.id}')" class="rounded px-2.5 py-1 font-bold ${p?'bg-emerald-700 text-white':'bg-slate-200 dark:bg-slate-700'} cursor-pointer">${p?'حاضر ✓':'تحضير'}</button></td><td class="p-2 flex gap-2"><button onclick="editMemberPrompt('${m.id}')" class="text-emerald-700 font-bold cursor-pointer">تعديل</button>${confirmDeleteId===m.id?`<button onclick="delMember('${m.id}')" class="text-rose-600 font-bold cursor-pointer">تأكيد</button>`:`<button onclick="confirmDeleteId='${m.id}';renderAdmin()" class="text-rose-600 cursor-pointer">حذف</button>`}</td></tr>`;
+                  }).join('')}
+                </tbody>
+              </table>
+            </div>
+          ` : ''}
+
+          ${adminSubTab === 'quiz' ? `
+            <div class="grid grid-cols-1 gap-6 lg:grid-cols-2 text-xs">
+              <div class="rounded-2xl border bg-white p-6 dark:border-slate-800 dark:bg-slate-900 space-y-3">
+                <h3 class="font-display text-base font-bold">التحكم بالمسابقات وكأس العالم</h3>
+                <div class="flex gap-2"><input id="admLess" value="${esc(state.activeLesson)}" class="flex-1 rounded-lg border px-3 py-2 dark:border-slate-700 dark:bg-slate-800" /><button onclick="state.activeLesson=document.getElementById('admLess').value.trim()||'الميلاد';saveState();showToast('تم تفعيل الدرس')" class="rounded-lg bg-emerald-700 px-3 py-2 text-white font-bold cursor-pointer">الدرس</button></div>
+                <div class="flex gap-2"><input id="admSec" type="number" value="${state.quizTimeLimitSec}" class="w-24 rounded-lg border px-3 py-2 dark:border-slate-700 dark:bg-slate-800" /><button onclick="state.quizTimeLimitSec=Math.max(10,Number(document.getElementById('admSec').value)||25);saveState();showToast('تم ضبط المؤقت')" class="rounded-lg bg-slate-900 px-3 py-2 text-white cursor-pointer">ضبط الثواني</button></div>
+                <div class="flex justify-between items-center border-t pt-3 dark:border-slate-800"><span>المسابقة المستقلة: ${state.lessonQuizOpen?'مفتوحة':'مغلقة'}</span><button onclick="state.lessonQuizOpen=!state.lessonQuizOpen;saveState();renderAdmin()" class="rounded-lg px-3 py-1.5 text-white font-bold ${state.lessonQuizOpen?'bg-rose-600':'bg-emerald-700'} cursor-pointer">${state.lessonQuizOpen?'قفل':'فتح'}</button></div>
+                <div class="flex justify-between items-center"><span>كأس العالم: ${state.wcOpen?'مفتوحة':'مغلقة'}</span><button onclick="state.wcOpen=!state.wcOpen;saveState();renderAdmin()" class="rounded-lg px-3 py-1.5 text-white font-bold ${state.wcOpen?'bg-rose-600':'bg-emerald-700'} cursor-pointer">${state.wcOpen?'قفل':'فتح'}</button></div>
+              </div>
+              <div class="rounded-2xl border bg-white p-6 dark:border-slate-800 dark:bg-slate-900 space-y-2">
+                <h3 class="font-display text-base font-bold">إضافة سؤال مخصص</h3>
+                <form onsubmit="addAdminQuestion(event)" class="space-y-2">
+                  <input id="mqT" required placeholder="السؤال..." class="w-full rounded-lg border px-3 py-2 dark:border-slate-700 dark:bg-slate-800" />
+                  <div class="grid grid-cols-2 gap-1.5"><input id="mq0" required placeholder="خيار ١" class="rounded border px-2 py-1.5 dark:border-slate-700 dark:bg-slate-800" /><input id="mq1" required placeholder="خيار ٢" class="rounded border px-2 py-1.5 dark:border-slate-700 dark:bg-slate-800" /><input id="mq2" required placeholder="خيار ٣" class="rounded border px-2 py-1.5 dark:border-slate-700 dark:bg-slate-800" /><input id="mq3" required placeholder="خيار ٤" class="rounded border px-2 py-1.5 dark:border-slate-700 dark:bg-slate-800" /></div>
+                  <div class="grid grid-cols-3 gap-1.5"><select id="mqC" class="rounded border px-2 py-1.5 dark:border-slate-700 dark:bg-slate-800"><option value="0">صح: ١</option><option value="1">صح: ٢</option><option value="2">صح: ٣</option><option value="3">صح: ٤</option></select><select id="mqG" class="rounded border px-2 py-1.5 dark:border-slate-700 dark:bg-slate-800"><option value="LESSON">الدرس</option><option value="DAILY_150">١٥٠ يومي</option><option value="WORLDCUP">كأس العالم</option></select><input id="mqL" placeholder="اسم الدرس" class="rounded border px-2 py-1.5 dark:border-slate-700 dark:bg-slate-800" /></div>
+                  <button class="w-full rounded-lg bg-emerald-700 py-2 font-bold text-white cursor-pointer">حفظ السؤال</button>
+                </form>
+              </div>
+            </div>
+          ` : ''}
+
+          ${adminSubTab === 'reports' ? `
+            <div class="rounded-2xl border bg-white p-6 dark:border-slate-800 dark:bg-slate-900 space-y-4 text-xs">
+              <div class="flex flex-wrap gap-2">
+                <button onclick="exportCsv()" class="rounded-lg bg-emerald-700 px-3 py-1.5 font-bold text-white cursor-pointer">تصدير CSV</button>
+                <button onclick="exportJson()" class="rounded-lg border px-3 py-1.5 font-bold dark:border-slate-700 cursor-pointer">نسخة JSON</button>
+                <button onclick="copyWhatsapp()" class="rounded-lg bg-slate-900 px-3 py-1.5 font-bold text-white cursor-pointer">نسخ ملخص واتساب</button>
+              </div>
+              <div class="overflow-x-auto">
+                <table class="w-full text-right tabular-nums">
+                  <thead class="bg-slate-50 dark:bg-slate-800"><tr><th class="p-2">العضو</th><th class="p-2">محلول</th><th class="p-2">صح</th><th class="p-2">غلط</th><th class="p-2">الاستبعاد</th><th class="p-2">الأسئلة</th></tr></thead>
+                  <tbody class="divide-y dark:divide-slate-800">
+                    ${state.members.map((m) => { const ex = state.excludedQuizMemberIds.includes(m.id); return `<tr><td class="p-2 font-bold">${esc(m.name)}</td><td class="p-2">${m.quizStats.solved}</td><td class="p-2 text-emerald-700">${m.quizStats.correct}</td><td class="p-2 text-rose-600">${m.quizStats.wrong}</td><td class="p-2"><button onclick="toggleExcl('${m.id}')" class="rounded px-2 py-0.5 font-bold ${ex?'bg-rose-100 text-rose-800':'bg-emerald-100 text-emerald-800'} cursor-pointer">${ex?'مستبعد':'متاح'}</button></td><td class="p-2"><button onclick="inspectMemberId=(inspectMemberId==='${m.id}'?null:'${m.id}');renderAdmin()" class="rounded border px-2 py-0.5 dark:border-slate-700 cursor-pointer">👁️ (${(m.solvedLog||[]).length})</button></td></tr>`; }).join('')}
+                  </tbody>
+                </table>
+              </div>
+              ${inspectMemberId ? (() => { const t = state.members.find((x) => x.id === inspectMemberId); return t ? `<div class="rounded-xl bg-slate-50 p-3 dark:bg-slate-800 space-y-1"><div class="font-bold">إجابات ${esc(t.name)}:</div>${(t.solvedLog || []).map((e) => `<div>${e.isCorrect?'✓':'✗'} <b>${esc(e.questionText)}</b> — إجابته: ${esc(e.chosenOption)}</div>`).join('') || 'لا يوجد سجل بعد'}</div>` : ''; })() : ''}
+              <div class="grid grid-cols-1 gap-2 border-t pt-3 dark:border-slate-800 sm:grid-cols-2">
+                <input id="sbUrl" value="${esc(state.supabaseUrl)}" placeholder="Supabase Project URL (https://xxx.supabase.co)" class="rounded-lg border px-3 py-2 dark:border-slate-700 dark:bg-slate-800" />
+                <input id="sbKey" value="${esc(state.supabaseAnonKey)}" placeholder="Supabase Anon Public Key" class="rounded-lg border px-3 py-2 dark:border-slate-700 dark:bg-slate-800" />
+                <input id="newPass" type="password" placeholder="تغيير كلمة سر الخادم..." class="rounded-lg border px-3 py-2 dark:border-slate-700 dark:bg-slate-800" />
+                <button onclick="saveAdminConfig()" class="rounded-lg bg-emerald-700 px-4 py-2 font-bold text-white cursor-pointer">حفظ Supabase / كلمة السر</button>
+              </div>
+              <div class="border-t pt-3 dark:border-slate-800"><div class="font-bold mb-1">طلبات الصلاة (${state.prayerRequests.length}):</div>${state.prayerRequests.map((p) => `<div class="rounded bg-slate-50 p-2 dark:bg-slate-800 mb-1"><b>${esc(p.senderName)}:</b> ${esc(p.text)}</div>`).join('')}</div>
+            </div>
+          ` : ''}
+        </div>
+      `;
+      if (adminSubTab === 'qr' && window.QRCode) {
+        const c = document.getElementById('servantQrCanvas');
+        if (c) QRCode.toCanvas(c, servantUrl, { width: 145, margin: 1 });
+      }
+    }
+
+    function toggleAtt(id) {
+      const m = state.members.find((x) => x.id === id);
+      if (!m) return;
+      const t = getTodayKey();
+      if (m.attendanceDays.includes(t)) { m.attendanceDays = m.attendanceDays.filter((d) => d !== t); m.points = Math.max(0, m.points - 25); }
+      else { m.attendanceDays.push(t); m.points += 25; }
+      saveState('attendance', { member_id: m.id, date_key: t, method: 'manual_admin' });
+      renderAdmin();
+    }
+    function editMemberPrompt(id) {
+      editMemberId = editMemberId === id ? null : id;
+      renderAdmin();
+    }
+    function saveInlineMemberEdit(id) {
+      const m = state.members.find((x) => x.id === id);
+      if (!m) return;
+      const n = document.getElementById('edName_' + id)?.value.trim();
+      const pts = Number(document.getElementById('edPts_' + id)?.value);
+      if (n) m.name = n;
+      if (Number.isFinite(pts)) m.points = Math.max(0, Math.round(pts));
+      editMemberId = null;
+      saveState('members', { id: m.id, name: m.name, phone: m.phone, stage: m.stage, points: m.points, attendance_days: m.attendanceDays });
+      renderAdmin();
+    }
+    function delMember(id) { state.members = state.members.filter((m) => m.id !== id); confirmDeleteId = null; saveState(); renderAdmin(); }
+    function toggleExcl(id) {
+      if (state.excludedQuizMemberIds.includes(id)) state.excludedQuizMemberIds = state.excludedQuizMemberIds.filter((x) => x !== id);
+      else state.excludedQuizMemberIds.push(id);
+      saveState(); renderAdmin();
+    }
+    function addAdminQuestion(e) {
+      e.preventDefault();
+      state.customQuestions.unshift({ id: 'cq_' + Date.now(), question: document.getElementById('mqT').value.trim(), options: [document.getElementById('mq0').value.trim(), document.getElementById('mq1').value.trim(), document.getElementById('mq2').value.trim(), document.getElementById('mq3').value.trim()], correctIndex: Number(document.getElementById('mqC').value), difficulty: 'medium', category: 'مخصص', target: document.getElementById('mqG').value, lessonTopic: document.getElementById('mqL').value.trim() || state.activeLesson, reference: 'الخادم' });
+      saveState(); showToast('تمت إضافة السؤال!'); renderAdmin();
+    }
+    async function saveAdminConfig() {
+      state.supabaseUrl = document.getElementById('sbUrl').value.trim();
+      state.supabaseAnonKey = document.getElementById('sbKey').value.trim();
+      const np = document.getElementById('newPass').value.trim();
+      if (np.length >= 4) state.adminPassHash = await sha256Hex(np);
+      saveState(); showToast('تم حفظ الإعدادات!');
+    }
+    function startAdminScanMemberCamera() {
+      if (!window.Html5Qrcode) return;
+      stopAdminScanMemberCamera();
+      adminQrScanner = new Html5Qrcode('adminQrReader');
+      adminQrScanner.start({ facingMode: 'environment' }, { fps: 10, qrbox: 220 }, (txt) => {
+        stopAdminScanMemberCamera();
+        let mid = txt;
+        if (txt.includes('scan_member=')) { try { mid = new URL(txt).searchParams.get('scan_member') || txt; } catch {} }
+        const m = state.members.find((x) => x.id === mid);
+        if (!m) return showToast('العضو غير موجود.');
+        const t = getTodayKey();
+        if (!m.attendanceDays.includes(t)) { m.attendanceDays.push(t); m.points += 25; saveState('attendance', { member_id: m.id, date_key: t, method: 'admin_qr' }); showToast(`تم تحضير ${m.name} (+25 نقطة)`); }
+        else showToast(`${m.name} مسجل اليوم مسبقاً.`);
+        renderAdmin();
+      }).catch(() => showToast('تعذر فتح الكاميرا.'));
+    }
+    function exportCsv() {
+      const rows = ['الاسم,الهاتف,المرحلة,النقاط,الحضور', ...state.members.map((m) => `"${m.name}","${m.phone}","${m.stage}",${m.points},${m.attendanceDays.length}`)].join('\n');
+      const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\uFEFF' + rows], { type: 'text/csv;charset=utf-8;' })); a.download = `azeya-members-${getTodayKey()}.csv`; a.click();
+    }
+    function exportJson() {
+      const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' })); a.download = `azeya-backup-${getTodayKey()}.json`; a.click();
+    }
+    function copyWhatsapp() {
+      const t = getTodayKey();
+      const top = [...state.members].sort((a, b) => b.points - a.points).slice(0, 3).map((m, i) => `${i + 1}. ${m.name} (${m.points})`).join('\n');
+      navigator.clipboard.writeText(`تقرير الكنيسة الرسولية الأولى بالعزية — ${t}\nالحضور: ${state.members.filter((m) => m.attendanceDays.includes(t)).length}\nالأوائل:\n${top}`);
+      showToast('تم نسخ ملخص الواتساب!');
+    }
+
+    // ==================== 14. التشغيل الأولي ====================
+    (async function init() {
+      if (!state.adminPassHash) {
+        state.adminPassHash = await sha256Hex('1234');
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      }
+      if (localStorage.getItem(THEME_KEY) === 'dark') {
+        document.documentElement.classList.add('dark');
+        document.getElementById('themeBtn').textContent = '☀️ نهاري';
+      }
+      window.addEventListener('online', () => { updateSyncBar(); syncOfflineQueueNow(true); });
+      window.addEventListener('offline', updateSyncBar);
+      const sp = new URLSearchParams(location.search);
+      if (sp.get('scan_servant')) verifyServantToken(sp.get('scan_servant'));
+      updateSyncBar();
+      renderNav();
+      renderRegister();
+    })();
+  </script>
+</body>
+  </html>
